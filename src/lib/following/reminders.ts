@@ -24,10 +24,10 @@ if (remindersSupported) {
 }
 
 /** Android needs the channel before scheduling. Creating it again is a no-op. */
-async function ensureChannel() {
+export async function ensureChannel(id = CHANNEL_ID, name = 'Prazos de concursos') {
   if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-    name: 'Prazos de concursos',
+  await Notifications.setNotificationChannelAsync(id, {
+    name,
     importance: AndroidImportance.DEFAULT,
   });
 }
@@ -50,7 +50,7 @@ export async function requestPermission(): Promise<PermissionState> {
   return status === 'granted' ? 'granted' : 'denied';
 }
 
-type Reminder = { date: Date; title: string; body: string };
+type Reminder = { date: Date; title: string; body: string; concursoId: string };
 
 function at(dateISO: string | null, offsetDays = 0) {
   const d = parseISODate(dateISO);
@@ -69,18 +69,19 @@ export function remindersFor(record: FollowRecord, prefs: AlertPrefs): Reminder[
     if (prefs.exam && record.examDate) {
       const week = at(record.examDate, -7);
       const eve = at(record.examDate, -1);
-      list.push(week && { date: week, title: 'Prova em 7 dias', body: organ });
-      list.push(eve && { date: eve, title: 'Sua prova é amanhã', body: organ });
+      list.push(week && { date: week, title: 'Prova em 7 dias', body: organ, concursoId: c.id });
+      list.push(eve && { date: eve, title: 'Sua prova é amanhã', body: organ, concursoId: c.id });
     }
   } else {
     const opens = at(c.registrationStarts);
     const threeLeft = at(c.registrationEnds, -3);
     const lastDay = at(c.registrationEnds);
-    if (prefs.opening && opens) list.push({ date: opens, title: 'Inscrições abertas', body: organ });
+    if (prefs.opening && opens)
+      list.push({ date: opens, title: 'Inscrições abertas', body: organ, concursoId: c.id });
     if (prefs.threeDaysLeft && threeLeft)
-      list.push({ date: threeLeft, title: 'Faltam 3 dias para se inscrever', body: organ });
+      list.push({ date: threeLeft, title: 'Faltam 3 dias para se inscrever', body: organ, concursoId: c.id });
     if (prefs.lastDay && lastDay)
-      list.push({ date: lastDay, title: 'Último dia de inscrição', body: organ });
+      list.push({ date: lastDay, title: 'Último dia de inscrição', body: organ, concursoId: c.id });
   }
 
   const now = Date.now();
@@ -102,7 +103,8 @@ export async function syncReminders(records: FollowRecord[], prefs: AlertPrefs) 
   await Promise.all(
     reminders.map((r) =>
       Notifications.scheduleNotificationAsync({
-        content: { title: r.title, body: r.body },
+        // `concursoId` lets a tap open the concurso (see NotificationRouter).
+        content: { title: r.title, body: r.body, data: { concursoId: r.concursoId } },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: r.date,

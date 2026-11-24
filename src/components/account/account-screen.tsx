@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { usePremiumSheet } from '@/components/premium-sheet';
@@ -20,6 +20,8 @@ import {
   shareApp,
 } from '@/lib/account';
 import { APP_VERSION } from '@/lib/app-info';
+import { useAlertProfile } from '@/lib/new-concursos/alert-profile';
+import { describeStates } from '@/lib/new-concursos/profile';
 import { PLAN } from '@/lib/plan';
 
 /** The Conta tab: Premium, links about the app, data sources and version. */
@@ -27,6 +29,8 @@ export function AccountScreen() {
   const theme = useTheme();
   const isIOS = theme.platform === 'ios';
   const showPremium = usePremiumSheet();
+  const router = useRouter();
+  const { profile } = useAlertProfile();
 
   /** Outbound rows: hidden in production when their link is missing, flagged in development. */
   const linkRow = (available: boolean, row: { title: string; icon: IconName; tint: string; trailing: IconName; onPress: () => void }) => {
@@ -66,6 +70,17 @@ export function AccountScreen() {
             </Card>
           </View>
         )}
+
+        <ListSection header="Preferências">
+          <ListItem
+            icon="bell"
+            iconTint="#FF3B30"
+            title="Alertas"
+            value={profile.enabled ? describeStates(profile.states) : 'Prazos'}
+            navigates
+            onPress={() => router.push('/alertas')}
+          />
+        </ListSection>
 
         <ListSection header="Sobre">
           {[

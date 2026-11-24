@@ -3,10 +3,14 @@ import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import '@/lib/new-concursos/task'; // defines the background task at startup (global scope)
+
+import { NotificationRouter } from '@/components/notification-router';
 import { PremiumSheetProvider } from '@/components/premium-sheet';
 import { ThemeProvider, useTheme } from '@/design-system';
 import { ConcursosProvider } from '@/lib/concursos/use-concursos';
 import { FollowingProvider, useFollowing } from '@/lib/following/store';
+import { AlertProfileProvider } from '@/lib/new-concursos/alert-profile';
 
 function Tabs() {
   const theme = useTheme();
@@ -28,6 +32,7 @@ function Tabs() {
         },
       }}>
       <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
+      <NotificationRouter />
       <NativeTabs
         tintColor={colors.ink}
         backgroundColor={theme.platform === 'android' ? colors.surface : undefined}
@@ -65,9 +70,11 @@ export default function RootLayout() {
       <ThemeProvider>
         <ConcursosProvider>
           <FollowingProvider>
-            <PremiumSheetProvider>
-              <Tabs />
-            </PremiumSheetProvider>
+            <AlertProfileProvider>
+              <PremiumSheetProvider>
+                <Tabs />
+              </PremiumSheetProvider>
+            </AlertProfileProvider>
           </FollowingProvider>
         </ConcursosProvider>
       </ThemeProvider>

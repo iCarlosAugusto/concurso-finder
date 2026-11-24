@@ -198,7 +198,16 @@ Terceira aba (`src/app/(conta)/conta.tsx`, tela em `src/components/account/accou
 - **Sobre**: "Indicar o app a um amigo" (folha de compartilhamento), "Enviar sugestão ou problema" (app de e-mail com versão e sistema já no texto), "Política de privacidade" (navegador do app) e "Avaliar o app" (pedido de avaliação do sistema via `expo-store-review`; se o sistema não mostrar, abre a página da loja). As ações ficam em `src/lib/account.ts`.
 - **Links**: e-mail de suporte, política de privacidade e páginas das lojas ficam em `src/lib/app-info.ts`. Enquanto faltarem, a linha some no app publicado e aparece com "Falta configurar" em desenvolvimento.
 - **Fontes e versão**: aviso de que os dados vêm dos diários oficiais e que o app não tem vínculo com órgãos públicos, e a versão do `app.json`.
-- **Alertas**: a preferência de alertas ainda vai entrar nesta aba.
+- **Alertas** (`src/app/(conta)/alertas.tsx`): liga o aviso de **novos concursos** e escolhe os estados (sem estado marcado vale o país inteiro; concursos nacionais avisam em qualquer estado). Na mesma tela ficam os avisos de prazo dos concursos acompanhados.
+
+#### Verificação em segundo plano
+
+- `src/lib/new-concursos/task.ts` define a tarefa com `expo-task-manager` no escopo global (importada no `app/_layout.tsx`) e a registra com `expo-background-task` a cada 6 horas, no mínimo. O feed muda uma vez por dia; no iOS quem decide o horário real é o sistema.
+- `check.ts` baixa o feed, compara com os ids já vistos (AsyncStorage), filtra pelo perfil (`profile.ts`, também no AsyncStorage, porque em segundo plano não há React) e mostra **uma** notificação local por verificação: "Novo concurso em GO" ou "3 concursos novos (GO)".
+- Ao ligar o alerta, o feed atual é marcado como visto, para só avisar o que for publicado depois.
+- Tocar na notificação abre o concurso (ou a lista, quando são vários) pelo `NotificationRouter`. Os lembretes de prazo também abrem o concurso.
+- Em desenvolvimento, a tela Alertas tem "Simular concurso novo", "Verificar agora" e "Rodar a tarefa em segundo plano" para testar.
+- Limites: intervalo mínimo de 15 minutos; o iOS não roda tarefas no simulador nem depois de o usuário fechar o app à força; no Android alguns fabricantes matam tarefas em segundo plano. O push do Firebase (seção do scraper) pode usar a mesma `checkNewConcursos()`.
 
 Cada aba fixa sua tela inicial com `unstable_settings.anchor` no `_layout.tsx`, para a rota compartilhada `concurso/[id]` nunca virar a primeira tela da pilha.
 
