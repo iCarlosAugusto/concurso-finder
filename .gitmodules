@@ -1,0 +1,3 @@
+[submodule "concursos-scarping"]
+	path = concursos-scarping
+	url = https://github.com/iCarlosAugusto/concursos-scarping.git
