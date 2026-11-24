@@ -183,6 +183,8 @@ A segunda aba reúne os concursos que o usuário acompanha. A regra fica em `src
 - **Próximo prazo**: um card tingido com a cor do status mostra o prazo mais próximo (fim de inscrição ou prova), com a trilha e o botão "Ver detalhes".
 - **Ativos / Encerrados**: controle segmentado com a contagem de cada lado.
 - **Seções**: "Encerram esta semana" (até 7 dias), "Próximas provas" (inscrito com data) e "Mais adiante" (o resto). Cada linha tem um bloco de calendário com a data que importa (ou "?" sem data), o órgão, o edital, uma linha de status ("Último dia", "Faltam 2 dias", "Prova em 12 dias", "Inscrito, falta a data da prova", "Prazo no edital") e o sino do concurso.
+- **Compartilhar**: o botão no cabeçalho do detalhe abre a folha de compartilhamento do sistema com título, salário, prazo, link do edital e uma linha sobre o app (`src/lib/concursos/share.ts`; nome e link do app em `src/lib/app-info.ts`).
+- **Calendário**: a seção "Calendário" do detalhe adiciona ao calendário do aparelho a abertura das inscrições (se ainda vai abrir), o último dia de inscrição e a prova (se informada). Usa `createEventInCalendarAsync` de `expo-calendar/legacy`, que abre o editor de evento do próprio sistema, já preenchido, sem pedir permissão de calendário. O evento ocupa o dia inteiro e tem lembrete na véspera às 9h. No web, baixa um arquivo `.ics` (`src/lib/concursos/calendar*.ts`).
 - **Inscrição**: no detalhe, "Já me inscrevi" e "Data da prova". Depois de marcar a inscrição, a data que importa passa a ser a da prova.
 - **Plano grátis**: até 5 concursos (`PLAN.freeFollowLimit`). A barra fica âmbar no limite, e acompanhar mais um abre a explicação do Premium.
 - **Vistos recentemente**: carrossel dos concursos abertos; no plano grátis guarda 7 dias.

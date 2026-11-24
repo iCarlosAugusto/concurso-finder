@@ -40,6 +40,7 @@ export const icons = {
   sparkle: { ios: 'sparkles', android: 'auto_awesome' },
   sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
   share: { ios: 'square.and.arrow.up', android: 'share' },
+  calendarAdd: { ios: 'calendar.badge.plus', android: 'calendar_add_on' },
 } as const satisfies Record<string, { ios: SFSymbol; android: AndroidSymbol }>;
 
 export type IconName = keyof typeof icons;

@@ -5,16 +5,20 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 import {
   Button,
   Card,
-  IconButton,
   DateField,
   EmptyState,
+  Icon,
+  IconButton,
   ListItem,
   ListSection,
   StatusBadge,
   Text,
   Toggle,
+  haptics,
   useTheme,
 } from '@/design-system';
+import { addToCalendar } from '@/lib/concursos/calendar';
+import { calendarEventsFor } from '@/lib/concursos/calendar-events';
 import {
   areaLabel,
   educationLabel,
@@ -30,7 +34,7 @@ import {
 import { shareConcurso } from '@/lib/concursos/share';
 import { getRegistrationWindow } from '@/lib/concursos/status';
 import type { Concurso } from '@/lib/concursos/types';
-import { toISODate } from '@/lib/following/model';
+import { formatWeekdayDate, toISODate } from '@/lib/following/model';
 import { useFollowing } from '@/lib/following/store';
 
 import { DeadlineTrack } from './deadline-track';
@@ -78,6 +82,7 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
   const education = (concurso.education ?? []).map((e) => educationLabel[e]).join(', ');
   const areas = (concurso.areas ?? []).map((a) => areaLabel[a]).join(', ');
   const footnotePadding = isIOS ? theme.gutter + theme.space.lg : theme.gutter;
+  const calendarEvents = calendarEventsFor(concurso, record);
 
   return (
     <>
@@ -195,6 +200,29 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
             }
           />
         </ListSection>
+
+        {calendarEvents.length > 0 && (
+          <ListSection
+            header="Calendário"
+            footer="Abre o calendário do aparelho com o evento preenchido e um lembrete na véspera, às 9h.">
+            {calendarEvents.map((event) => (
+              <ListItem
+                key={event.kind}
+                icon="calendarAdd"
+                iconTint="#FF3B30"
+                title={event.label}
+                subtitle={formatWeekdayDate(event.date)}
+                accessibilityHint="Adiciona ao calendário do aparelho"
+                trailing={<Icon name="add" size={isIOS ? 20 : 24} color={theme.colors.ink} weight="semibold" />}
+                onPress={() =>
+                  void addToCalendar(event).then((r) => {
+                    if (r === 'saved') haptics.success();
+                  })
+                }
+              />
+            ))}
+          </ListSection>
+        )}
 
         <ListSection header="Sobre o concurso">
           <ListItem icon="work" iconTint="#5856D6" title="Tipo" value={kindLabel[concurso.kind]} />
