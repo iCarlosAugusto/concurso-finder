@@ -29,6 +29,7 @@ import {
   type SortKey,
 } from '@/lib/concursos/filters';
 import { areaLabel, educationLabel } from '@/lib/concursos/format';
+import { PLAN } from '@/lib/plan';
 import type { Area, Education } from '@/lib/concursos/types';
 
 const EDUCATION: Education[] = ['fundamental', 'medio', 'tecnico', 'superior'];
@@ -194,8 +195,8 @@ export function FilterSheet({
 
       <Section
         title="Área do cargo"
-        badge={!isPro && <ProBadge />}
-        note={isPro ? undefined : 'Filtrar por área do cargo faz parte do plano Pro.'}>
+        badge={!isPro && <PremiumBadge />}
+        note={isPro ? undefined : `Filtrar por área do cargo faz parte do ${PLAN.premiumName}.`}>
         <ChipGroup>
           {AREAS.map((a) => (
             <Chip
@@ -298,15 +299,15 @@ function Section({
   );
 }
 
-function ProBadge() {
+function PremiumBadge() {
   const theme = useTheme();
   return (
     <View
-      accessibilityLabel="Plano Pro"
+      accessibilityLabel={`Plano ${PLAN.premiumName}`}
       style={[styles.pro, { backgroundColor: theme.colors.inkContainer, borderRadius: theme.radius.full }]}>
       <Icon name="sparkle" size={12} color={theme.colors.onInkContainer} />
       <Text variant="caption" tint={theme.colors.onInkContainer} weight="bold">
-        Pro
+        {PLAN.premiumName}
       </Text>
     </View>
   );

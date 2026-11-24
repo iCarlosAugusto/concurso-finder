@@ -20,3 +20,4 @@ export { SearchField } from './components/search-field';
 export { Toggle } from './components/toggle';
 export { EmptyState } from './components/empty-state';
 export { BottomSheet, type BottomSheetProps } from './components/bottom-sheet';
+export { DateField } from './components/date-field';

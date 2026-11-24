@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 
 import { ConcursoCard } from '@/components/concurso/concurso-card';
-import { ConcursoSheet } from '@/components/concurso/concurso-sheet';
+import { useOpenConcurso, useToggleFollow } from '@/components/concurso/concurso-sheet';
 import { FilterSheet, SortSheet } from '@/components/concurso/filter-sheet';
+import { usePremiumSheet } from '@/components/premium-sheet';
 import { Chip, ChipRow, EmptyState, SearchField, Text, useTheme } from '@/design-system';
 import {
   CLOSING_WEEK_DAYS,
@@ -15,20 +16,11 @@ import {
   toggleIn,
   type Filters,
 } from '@/lib/concursos/filters';
-import type { Concurso } from '@/lib/concursos/types';
 import { useConcursos } from '@/lib/concursos/use-concursos';
+import { useFollowing } from '@/lib/following/store';
+import { PLAN } from '@/lib/plan';
 
-/** Area filters are a Pro feature. Flip when purchases are wired up. */
-const IS_PRO = false;
-
-type Sheet = 'filters' | 'sort' | 'detail' | null;
-
-function toggleSet(set: ReadonlySet<string>, value: string) {
-  const next = new Set(set);
-  if (next.has(value)) next.delete(value);
-  else next.add(value);
-  return next;
-}
+type Sheet = 'filters' | 'sort' | null;
 
 export default function ConcursosScreen() {
   const theme = useTheme();
@@ -38,10 +30,12 @@ export default function ConcursosScreen() {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
-  const [following, setFollowing] = useState<ReadonlySet<string>>(new Set());
-  const [notify, setNotify] = useState<ReadonlySet<string>>(new Set());
   const [sheet, setSheet] = useState<Sheet>(null);
-  const [selected, setSelected] = useState<Concurso | null>(null);
+  const { follows, isFollowing } = useFollowing();
+  const toggleFollow = useToggleFollow();
+  const openConcurso = useOpenConcurso();
+  const showPremium = usePremiumSheet();
+  const following = new Set(follows.map((f) => f.concurso.id));
 
   const today = new Date();
   const items = applyFilters(data, filters, { query, following, onlyFollowing, today });
@@ -118,12 +112,9 @@ export default function ConcursosScreen() {
             <ConcursoCard
               concurso={item.concurso}
               today={today}
-              following={following.has(item.concurso.id)}
-              onToggleFollow={() => setFollowing(toggleSet(following, item.concurso.id))}
-              onPress={() => {
-                setSelected(item.concurso);
-                setSheet('detail');
-              }}
+              following={isFollowing(item.concurso.id)}
+              onToggleFollow={() => void toggleFollow(item.concurso)}
+              onPress={() => openConcurso(item.concurso)}
             />
           </View>
         )}
@@ -158,7 +149,8 @@ export default function ConcursosScreen() {
         filters={filters}
         onChange={setFilters}
         resultCount={items.length}
-        isPro={IS_PRO}
+        isPro={PLAN.isPremium}
+        onLockedPress={() => showPremium('areaFilter')}
       />
 
       <SortSheet
@@ -166,16 +158,6 @@ export default function ConcursosScreen() {
         onClose={() => setSheet(null)}
         value={filters.sort}
         onChange={(sort) => setFilters({ ...filters, sort })}
-      />
-
-      <ConcursoSheet
-        concurso={selected}
-        visible={sheet === 'detail'}
-        onClose={() => setSheet(null)}
-        following={!!selected && following.has(selected.id)}
-        onToggleFollow={() => selected && setFollowing(toggleSet(following, selected.id))}
-        notify={!!selected && notify.has(selected.id)}
-        onToggleNotify={() => selected && setNotify(toggleSet(notify, selected.id))}
       />
     </>
   );

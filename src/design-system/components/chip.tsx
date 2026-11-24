@@ -21,7 +21,7 @@ export type ChipProps = {
    */
   variant?: 'pill' | 'tile';
   /**
-   * The option needs a plan upgrade. Shows a lock, mutes the label and still calls
+   * The option needs the Premium plan. Shows a lock, mutes the label and still calls
    * `onPress` so the screen can explain how to unlock it.
    */
   locked?: boolean;
@@ -83,7 +83,7 @@ export function Chip({
       hitSlop={{ top: hitSlop, bottom: hitSlop }}
       accessibilityRole={selected === undefined || locked ? 'button' : 'togglebutton'}
       accessibilityLabel={count ? `${label}, ${count} ativos` : label}
-      accessibilityHint={locked ? 'Disponível no plano Pro' : undefined}
+      accessibilityHint={locked ? 'Disponível no plano Premium' : undefined}
       accessibilityState={{ selected: locked ? undefined : selected, disabled }}
       style={[
         styles.base,

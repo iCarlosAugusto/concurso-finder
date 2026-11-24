@@ -3,11 +3,15 @@ import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { ConcursoDetailProvider } from '@/components/concurso/concurso-sheet';
+import { PremiumSheetProvider } from '@/components/premium-sheet';
 import { ThemeProvider, useTheme } from '@/design-system';
+import { FollowingProvider, useFollowing } from '@/lib/following/store';
 
 function Tabs() {
   const theme = useTheme();
   const { colors } = theme;
+  const { follows } = useFollowing();
   const base = theme.scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
@@ -33,7 +37,13 @@ function Tabs() {
           <NativeTabs.Trigger.Label>Concursos</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'doc.text', selected: 'doc.text.fill' }} md="description" />
         </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="(componentes)">
+        <NativeTabs.Trigger name="(acompanhando)">
+          <NativeTabs.Trigger.Label>Acompanhando</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={{ default: 'bookmark', selected: 'bookmark.fill' }} md="bookmark" />
+          {follows.length > 0 && <NativeTabs.Trigger.Badge>{String(follows.length)}</NativeTabs.Trigger.Badge>}
+        </NativeTabs.Trigger>
+        {/* Component catalog: development builds only. */}
+        <NativeTabs.Trigger name="(componentes)" hidden={!__DEV__}>
           <NativeTabs.Trigger.Label>Componentes</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'square.grid.2x2', selected: 'square.grid.2x2.fill' }} md="apps" />
         </NativeTabs.Trigger>
@@ -46,7 +56,13 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider>
-        <Tabs />
+        <FollowingProvider>
+          <PremiumSheetProvider>
+            <ConcursoDetailProvider>
+              <Tabs />
+            </ConcursoDetailProvider>
+          </PremiumSheetProvider>
+        </FollowingProvider>
       </ThemeProvider>
     </GestureHandlerRootView>
   );
