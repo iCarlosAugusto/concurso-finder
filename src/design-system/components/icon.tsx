@@ -41,6 +41,12 @@ export const icons = {
   sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
   share: { ios: 'square.and.arrow.up', android: 'share' },
   calendarAdd: { ios: 'calendar.badge.plus', android: 'calendar_add_on' },
+  account: { ios: 'person.crop.circle', android: 'account_circle' },
+  invite: { ios: 'person.2', android: 'group' },
+  feedback: { ios: 'bubble.left', android: 'chat_bubble' },
+  privacy: { ios: 'hand.raised', android: 'back_hand' },
+  star: { ios: 'star', android: 'star' },
+  outbound: { ios: 'arrow.up.right', android: 'arrow_outward' },
 } as const satisfies Record<string, { ios: SFSymbol; android: AndroidSymbol }>;
 
 export type IconName = keyof typeof icons;

@@ -190,6 +190,18 @@ A segunda aba reúne os concursos que o usuário acompanha. A regra fica em `src
 - **Vistos recentemente**: carrossel dos concursos abertos; no plano grátis guarda 7 dias.
 - **Lembretes**: notificações locais agendadas às 9h (`src/lib/following/reminders.ts`). A permissão é pedida ao acompanhar o primeiro concurso ou ligar um sino. Se negada, o sheet Avisos leva aos ajustes do aparelho. Não há lembretes no web.
 
+### 7.3 Conta
+
+Terceira aba (`src/app/(conta)/conta.tsx`, tela em `src/components/account/account-screen.tsx`).
+
+- **Premium**: card em `inkContainer` com o resumo dos benefícios e o botão "Ver o Premium", que abre a explicação do plano.
+- **Sobre**: "Indicar o app a um amigo" (folha de compartilhamento), "Enviar sugestão ou problema" (app de e-mail com versão e sistema já no texto), "Política de privacidade" (navegador do app) e "Avaliar o app" (pedido de avaliação do sistema via `expo-store-review`; se o sistema não mostrar, abre a página da loja). As ações ficam em `src/lib/account.ts`.
+- **Links**: e-mail de suporte, política de privacidade e páginas das lojas ficam em `src/lib/app-info.ts`. Enquanto faltarem, a linha some no app publicado e aparece com "Falta configurar" em desenvolvimento.
+- **Fontes e versão**: aviso de que os dados vêm dos diários oficiais e que o app não tem vínculo com órgãos públicos, e a versão do `app.json`.
+- **Alertas**: a preferência de alertas ainda vai entrar nesta aba.
+
+Cada aba fixa sua tela inicial com `unstable_settings.anchor` no `_layout.tsx`, para a rota compartilhada `concurso/[id]` nunca virar a primeira tela da pilha.
+
 ## 8. Escrita
 
 - Português do Brasil, sentence case, voz ativa, sem jargão de sistema ("Acompanhar", não "Favoritar item").

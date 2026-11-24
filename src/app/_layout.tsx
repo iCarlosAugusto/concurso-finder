@@ -42,6 +42,13 @@ function Tabs() {
           <NativeTabs.Trigger.Icon sf={{ default: 'bookmark', selected: 'bookmark.fill' }} md="bookmark" />
           {follows.length > 0 && <NativeTabs.Trigger.Badge>{String(follows.length)}</NativeTabs.Trigger.Badge>}
         </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="(conta)">
+          <NativeTabs.Trigger.Label>Conta</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }}
+            md="account_circle"
+          />
+        </NativeTabs.Trigger>
         {/* Component catalog: development builds only. */}
         <NativeTabs.Trigger name="(componentes)" hidden={!__DEV__}>
           <NativeTabs.Trigger.Label>Componentes</NativeTabs.Trigger.Label>
