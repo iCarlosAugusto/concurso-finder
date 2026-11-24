@@ -1,0 +1,221 @@
+import { Stack, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
+
+import {
+  Button,
+  Card,
+  IconButton,
+  DateField,
+  EmptyState,
+  ListItem,
+  ListSection,
+  StatusBadge,
+  Text,
+  Toggle,
+  useTheme,
+} from '@/design-system';
+import {
+  areaLabel,
+  educationLabel,
+  formatLongDate,
+  formatPlace,
+  formatSalary,
+  formatVacancies,
+  kindLabel,
+  linkKindLabel,
+  parseISODate,
+  splitTitle,
+} from '@/lib/concursos/format';
+import { shareConcurso } from '@/lib/concursos/share';
+import { getRegistrationWindow } from '@/lib/concursos/status';
+import type { Concurso } from '@/lib/concursos/types';
+import { toISODate } from '@/lib/following/model';
+import { useFollowing } from '@/lib/following/store';
+
+import { DeadlineTrack } from './deadline-track';
+import { useConcurso, useToggleFollow } from './use-concurso-actions';
+
+/** Detail screen of one concurso, pushed on the stack of the current tab. */
+export function ConcursoDetailScreen({ id }: { id: string | undefined }) {
+  const theme = useTheme();
+  const router = useRouter();
+  const { concurso, loading } = useConcurso(id);
+
+  if (!concurso) {
+    return (
+      <>
+        <Stack.Screen options={{ title: '', headerLargeTitle: false }} />
+        {loading ? (
+          <ActivityIndicator style={{ marginTop: theme.space.huge }} color={theme.colors.ink} />
+        ) : (
+          <EmptyState
+            icon="warning"
+            title="Concurso não encontrado"
+            message="Ele pode ter saído da lista de concursos publicados."
+            actionLabel="Voltar"
+            onAction={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          />
+        )}
+      </>
+    );
+  }
+
+  return <ConcursoDetail concurso={concurso} />;
+}
+
+function ConcursoDetail({ concurso }: { concurso: Concurso }) {
+  const theme = useTheme();
+  const isIOS = theme.platform === 'ios';
+  const following = useFollowing();
+  const toggleFollow = useToggleFollow();
+  const record = following.get(concurso.id);
+
+  const window = getRegistrationWindow(concurso);
+  const { organ, notice } = splitTitle(concurso.title);
+  const salary = formatSalary(concurso.salary);
+  const vacancies = formatVacancies(concurso.vacancies);
+  const education = (concurso.education ?? []).map((e) => educationLabel[e]).join(', ');
+  const areas = (concurso.areas ?? []).map((a) => areaLabel[a]).join(', ');
+  const footnotePadding = isIOS ? theme.gutter + theme.space.lg : theme.gutter;
+
+  return (
+    <>
+      <Stack.Screen
+        options={{
+          title: kindLabel[concurso.kind],
+          headerLargeTitle: false,
+          headerRight: () => (
+            <IconButton
+              icon="share"
+              color={theme.colors.ink}
+              accessibilityLabel="Compartilhar concurso"
+              onPress={() => void shareConcurso(concurso)}
+            />
+          ),
+        }}
+      />
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{ paddingTop: theme.space.sm, paddingBottom: theme.space.huge, gap: theme.space.xxl }}>
+        <View style={{ paddingHorizontal: theme.gutter, gap: theme.space.lg }}>
+          <View style={{ gap: theme.space.xs }}>
+            <Text variant="title1" accessibilityRole="header">
+              {organ}
+            </Text>
+            <Text variant="callout" color="textSecondary">
+              {[notice, formatPlace(concurso)].filter(Boolean).join(', ')}
+            </Text>
+          </View>
+
+          <Card style={{ gap: theme.space.md }}>
+            <StatusBadge tone={window.tone} label={window.label} />
+            <DeadlineTrack window={window} variant="full" />
+          </Card>
+
+          <View style={{ gap: theme.space.sm }}>
+            <Button
+              title={linkKindLabel[concurso.linkKind]}
+              icon="external"
+              iconPosition="trailing"
+              size="lg"
+              block
+              onPress={() => void WebBrowser.openBrowserAsync(concurso.url)}
+            />
+            <Button
+              title={record ? 'Acompanhando' : 'Acompanhar concurso'}
+              icon={record ? 'bookmarkFilled' : 'bookmark'}
+              variant={record ? 'tonal' : 'outlined'}
+              accessibilityHint={record ? 'Toque para deixar de acompanhar' : undefined}
+              size="lg"
+              block
+              onPress={() => void toggleFollow(concurso)}
+            />
+          </View>
+        </View>
+
+        {record && (
+          <ListSection
+            header="Minha inscrição"
+            footer={
+              record.registered
+                ? 'Com a data da prova, os avisos passam a lembrar da prova.'
+                : 'Marque quando se inscrever para acompanhar a data da prova.'
+            }>
+            <ListItem
+              icon="check"
+              iconTint="#34C759"
+              title="Já me inscrevi"
+              trailing={
+                <Toggle
+                  value={record.registered}
+                  onValueChange={(v) => following.setRegistered(concurso.id, v)}
+                  accessibilityLabel="Já me inscrevi"
+                />
+              }
+            />
+            {record.registered && (
+              <ListItem
+                icon="calendar"
+                iconTint="#FF9500"
+                title="Data da prova"
+                trailing={
+                  <DateField
+                    value={parseISODate(record.examDate)}
+                    onChange={(d) => following.setExamDate(concurso.id, toISODate(d))}
+                    placeholder="Informar"
+                    accessibilityLabel="Data da prova"
+                  />
+                }
+              />
+            )}
+          </ListSection>
+        )}
+
+        <ListSection
+          header="Avisos"
+          footer={
+            record?.registered
+              ? 'Você recebe um aviso 7 dias e 1 dia antes da prova.'
+              : 'Você recebe um aviso quando as inscrições abrirem, 3 dias antes de encerrarem e no último dia.'
+          }>
+          <ListItem
+            icon="bell"
+            iconTint="#FF3B30"
+            title="Avisar sobre prazos"
+            trailing={
+              <Toggle
+                value={!!record?.alert}
+                onValueChange={(v) => {
+                  if (record) following.setAlert(concurso.id, v);
+                  else if (v) void toggleFollow(concurso);
+                }}
+                accessibilityLabel="Avisar sobre prazos"
+              />
+            }
+          />
+        </ListSection>
+
+        <ListSection header="Sobre o concurso">
+          <ListItem icon="work" iconTint="#5856D6" title="Tipo" value={kindLabel[concurso.kind]} />
+          <ListItem icon="location" iconTint="#FF9500" title="Local" value={formatPlace(concurso)} />
+          {vacancies && <ListItem icon="vacancies" iconTint="#34C759" title="Vagas" value={vacancies} />}
+          {salary && <ListItem icon="salary" iconTint="#30B0C7" title="Remuneração" subtitle={salary} />}
+          {education && <ListItem icon="education" iconTint="#007AFF" title="Escolaridade" subtitle={education} />}
+          {areas && <ListItem icon="info" iconTint="#AF52DE" title="Áreas" subtitle={areas} />}
+          {concurso.banca && <ListItem icon="document" iconTint="#8E8E93" title="Banca" value={concurso.banca} />}
+        </ListSection>
+
+        <View style={{ paddingHorizontal: footnotePadding, gap: theme.space.xs }}>
+          <Text variant="footnote" color="textSecondary">
+            Publicado em {formatLongDate(new Date(`${concurso.published}T12:00:00`))}
+            {concurso.gazetteName ? ` no ${concurso.gazetteName}` : ''}.
+          </Text>
+          <Text variant="footnote" color="textSecondary">
+            Informações extraídas automaticamente. Confira sempre o edital oficial.
+          </Text>
+        </View>
+      </ScrollView>
+    </>
+  );
+}

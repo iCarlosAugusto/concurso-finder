@@ -133,7 +133,7 @@ Importe tudo de `@/design-system`.
 | `Icon` | SF Symbols | Material Symbols | Use nomes semânticos (`icons` em `icon.tsx`). Decorativo por padrão |
 | `Button` | Cápsula; escurece ao tocar | Cápsula M3 com ripple | `filled` (1 por tela), `tonal`, `outlined` (no iOS vira botão cinza "bordered"), `plain`. Aceita `loading`, `destructive`, `block` e ícone |
 | `IconButton` | Glifo, ou círculo cinza (fechar) | Ícone 24 dp com ripple sem borda | `accessibilityLabel` obrigatório. Com `selected` vira botão alternável (acompanhar) |
-| `Chip` / `ChipRow` / `ChipGroup` | Cápsula cinza; selecionado fica violeta | Filter chip M3: contorno, tonal com ✓ | `selected` liga e desliga; `menu` abre um sheet de opções; `count` mostra quantos estão ativos. `variant="tile"` vira um quadrado para siglas (UFs). `locked` mostra um cadeado para opções do plano Pro. `ChipRow` rola na horizontal; `ChipGroup` quebra linha (painéis de filtro) |
+| `Chip` / `ChipRow` / `ChipGroup` | Cápsula cinza; selecionado fica violeta | Filter chip M3: contorno, tonal com ✓ | `selected` liga e desliga; `menu` abre um sheet de opções; `count` mostra quantos estão ativos. `variant="tile"` vira um quadrado para siglas (UFs). `locked` mostra um cadeado para opções do plano Premium. `ChipRow` rola na horizontal; `ChipGroup` quebra linha (painéis de filtro) |
 | `StepSlider` | Trilha fina cinza, polegar branco com sombra | Slider M3: trilha ativa violeta, pontos de parada | Valores com paradas fixas (salário mínimo). Vibra a cada parada e no leitor de tela ajusta uma parada por vez |
 | `StatusBadge` | Cápsula | Canto 8 dp | Sempre com o texto do status |
 | `Card` | Branco sobre fundo agrupado, sem sombra | Filled card M3 | Um item por card. Com `onPress`, o card inteiro é tocável |
@@ -147,7 +147,8 @@ Importe tudo de `@/design-system`.
 
 Componentes de domínio (`src/components/concurso/`):
 - `ConcursoCard`: status, órgão, edital, fatos (local, vagas, salário), trilha compacta e botão de acompanhar.
-- `ConcursoSheet`: detalhe com a trilha completa, dados do concurso, aviso de prazos e as ações "Abrir edital" e "Acompanhar concurso".
+- `ConcursoDetailScreen` (`concurso-detail.tsx`): tela de detalhe com a trilha completa, as ações "Abrir edital" e "Acompanhar concurso", "Minha inscrição" (já me inscrevi e data da prova), avisos e dados do concurso.
+- `use-concurso-actions.ts`: `useOpenConcurso` (abre o detalhe e registra como visto), `useConcurso(id)` e `useToggleFollow` (respeita o limite do plano grátis e confirma antes de apagar uma inscrição).
 - `DeadlineTrack`: ver seção 6.
 - `FilterSheet` / `SortSheet`: o painel de filtros e a ordenação (seção 7.1).
 
@@ -162,7 +163,7 @@ O painel abre pelo chip **Filtros** da lista, que mostra quantos grupos estão a
 | Estado | 11 UFs mais comuns + "Ver todos os 27 estados" | Concursos nacionais (sem UF) aparecem com qualquer estado |
 | Salário a partir de | Qualquer, R$ 2, 3, 4, 5, 7, 10, 15 e 20 mil | Compara com o maior valor da faixa salarial. Sem salário informado, o concurso sai quando há um mínimo |
 | Escolaridade | Fundamental · Médio · Técnico · Superior | Basta um cargo com o nível |
-| Área do cargo (Pro) | Saúde, Educação, Tecnologia, Jurídica, Segurança, Engenharia, Administrativa, Assistência social, Operacional | Bloqueado fora do Pro (`IS_PRO` em `(concursos)/index.tsx`) |
+| Área do cargo (Premium) | Saúde, Educação, Tecnologia, Jurídica, Segurança, Engenharia, Administrativa, Assistência social, Operacional | Bloqueado fora do Premium (`PLAN.isPremium` em `src/lib/plan.ts`). Tocar abre a explicação do Premium |
 | Ordenar por | Prazo mais próximo · Publicados mais recentemente · Maior salário · Mais vagas | Valores desconhecidos vão para o fim; empates seguem o prazo |
 
 Atalhos na lista: os chips **Abertas**, **Encerram em 7 dias** e **Acompanhando** e o chip de ordenação, que abre um sheet só com a ordem.
@@ -171,7 +172,21 @@ Atalhos na lista: os chips **Abertas**, **Encerram em 7 dias** e **Acompanhando*
 
 - Abas nativas (`NativeTabs` do expo-router): a barra Liquid Glass no iOS e a navigation bar M3 no Android.
 - Cada aba tem um `Stack` nativo (`src/components/screen-stack.tsx`). No iOS o título é grande e recolhe ao rolar; no Android é uma top app bar plana.
-- Detalhes rápidos e filtros abrem em bottom sheet, para o usuário não perder o lugar na lista.
+- O detalhe de um concurso é uma **tela** empilhada na aba atual, não um sheet. A rota `src/app/(concursos,acompanhando)/concurso/[id].tsx` é compartilhada pelas duas abas, e a navegação interna mantém a aba em que o usuário está.
+- Filtros, ordenação, avisos e a explicação do Premium abrem em bottom sheet, para o usuário não perder o lugar na lista.
+
+### 7.2 Acompanhando
+
+A segunda aba reúne os concursos que o usuário acompanha. A regra fica em `src/lib/following/model.ts` (`groupFollows`) e o estado em `src/lib/following/store.tsx`, salvo no aparelho com AsyncStorage.
+
+- **Título e resumo**: "5 concursos e 5 alertas ligados". O sino no cabeçalho abre o sheet **Avisos**, que escolhe quais lembretes chegam (abertura, 3 dias antes, último dia, 7 dias e 1 dia antes da prova).
+- **Próximo prazo**: um card tingido com a cor do status mostra o prazo mais próximo (fim de inscrição ou prova), com a trilha e o botão "Ver detalhes".
+- **Ativos / Encerrados**: controle segmentado com a contagem de cada lado.
+- **Seções**: "Encerram esta semana" (até 7 dias), "Próximas provas" (inscrito com data) e "Mais adiante" (o resto). Cada linha tem um bloco de calendário com a data que importa (ou "?" sem data), o órgão, o edital, uma linha de status ("Último dia", "Faltam 2 dias", "Prova em 12 dias", "Inscrito, falta a data da prova", "Prazo no edital") e o sino do concurso.
+- **Inscrição**: no detalhe, "Já me inscrevi" e "Data da prova". Depois de marcar a inscrição, a data que importa passa a ser a da prova.
+- **Plano grátis**: até 5 concursos (`PLAN.freeFollowLimit`). A barra fica âmbar no limite, e acompanhar mais um abre a explicação do Premium.
+- **Vistos recentemente**: carrossel dos concursos abertos; no plano grátis guarda 7 dias.
+- **Lembretes**: notificações locais agendadas às 9h (`src/lib/following/reminders.ts`). A permissão é pedida ao acompanhar o primeiro concurso ou ligar um sino. Se negada, o sheet Avisos leva aos ajustes do aparelho. Não há lembretes no web.
 
 ## 8. Escrita
 
@@ -186,7 +201,7 @@ Atalhos na lista: os chips **Abertas**, **Encerram em 7 dias** e **Acompanhando*
 - Contraste: todos os pares de marca e de status passam de 4,5:1 (AA) nos dois temas (status de 5,3 a 8,3; `onInk` sobre `ink` 9,5 no claro). A exceção é o `textSecondary` do iOS, que é o `secondaryLabel` do sistema (cerca de 3,4:1 sobre branco). Ele foi mantido por fidelidade ao iOS e só aparece em texto de apoio. Se for preciso subir o contraste, troque por `PlatformColor('secondaryLabel')`, que respeita o ajuste "Aumentar contraste".
 - Toque mínimo de 44/48 com `hitSlop`.
 - `accessibilityRole` e `accessibilityState` em todos os controles (`button`, `togglebutton`, `tab`, `radio`, `progressbar`).
-- Sheets marcam `accessibilityViewIsModal`. No Android, a alça de arrasto também funciona como botão "Fechar".
+- Sheets marcam `accessibilityViewIsModal`. Ações destrutivas (deixar de acompanhar um concurso com inscrição marcada) pedem confirmação no diálogo nativo. No Android, a alça de arrasto também funciona como botão "Fechar".
 - Respeita o tamanho de fonte do sistema e o "Reduzir movimento".
 
 ## 10. Estrutura de arquivos
@@ -202,13 +217,21 @@ src/
     components/            componentes genéricos
     index.ts               exportações públicas
   components/
-    concurso/              DeadlineTrack, ConcursoCard, ConcursoSheet
+    concurso/              DeadlineTrack, ConcursoCard, ConcursoDetailScreen, FilterSheet
+    following/             linhas, card de próximo prazo, plano, vistos, sheet de avisos
+    premium-sheet.tsx      explicação do Premium (usePremiumSheet)
     screen-stack.tsx       Stack nativo com headers de plataforma
-  lib/concursos/           tipos, formatação, regra de prazo, hook de dados
+  lib/
+    concursos/             tipos, formatação, prazo, filtros, ConcursosProvider
+    following/             modelo, store persistido, lembretes locais
+    plan.ts                limites do plano grátis e nome do Premium
+    confirm.ts             diálogo de confirmação nativo
   app/
-    _layout.tsx            ThemeProvider + abas nativas
-    (concursos)/index.tsx  lista real com filtros e detalhe
-    (componentes)/componentes.tsx  catálogo do design system
+    _layout.tsx            providers + abas nativas
+    (concursos)/index.tsx  lista com busca, filtros e ordenação
+    (acompanhando)/acompanhando.tsx  concursos acompanhados
+    (concursos,acompanhando)/concurso/[id].tsx  detalhe, compartilhado pelas duas abas
+    (componentes)/componentes.tsx  catálogo do design system (só em desenvolvimento)
 ```
 
 ### Como criar um componente novo
@@ -221,9 +244,10 @@ src/
 
 ## 11. Limitações conhecidas e próximos passos
 
-- Acompanhar e avisar sobre prazos ainda ficam só em memória. Falta persistir (por exemplo com `expo-sqlite/kv-store`) e agendar notificações locais (`expo-notifications`).
 - O `BottomSheet` é feito em React Native, para funcionar igual em todas as plataformas e no Expo Go. Para um sheet 100% do sistema, a alternativa é a rota com `presentation: 'formSheet'` do expo-router ou o `@expo/ui` (`BottomSheet` em SwiftUI e `ModalBottomSheet` em Compose), que exigem development build.
 - No web (só para pré-visualização), os ícones usam Material Symbols mesmo no modo iOS, e as abas web do expo-router mostram um aviso de hidratação do Radix.
-- Ainda não existem snackbar/toast nem um seletor de datas.
-- O selo Pro e os chips bloqueados ainda não levam a uma tela de assinatura (`onLockedPress` está pronto para isso).
-- Filtros e ordenação também ficam só em memória.
+- Ainda não existe snackbar/toast.
+- A assinatura Premium ainda não existe: o sheet explica os benefícios e o botão diz "Assinatura disponível em breve".
+- Filtros e ordenação ficam só em memória; acompanhados, inscrição, avisos e vistos ficam salvos no aparelho.
+- Os lembretes locais e o seletor de data nativo ainda não foram testados em aparelho; no navegador o seletor é o campo de data do próprio browser.
+- Um link direto (frio) para `/concurso/[id]` abre na primeira aba em ordem alfabética, `(acompanhando)`.

@@ -39,6 +39,7 @@ export const icons = {
   lock: { ios: 'lock.fill', android: 'lock' },
   sparkle: { ios: 'sparkles', android: 'auto_awesome' },
   sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
+  share: { ios: 'square.and.arrow.up', android: 'share' },
 } as const satisfies Record<string, { ios: SFSymbol; android: AndroidSymbol }>;
 
 export type IconName = keyof typeof icons;

@@ -2,7 +2,7 @@ import { Stack, router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { useOpenConcurso } from '@/components/concurso/concurso-sheet';
+import { useOpenConcurso } from '@/components/concurso/use-concurso-actions';
 import { FollowRow } from '@/components/following/follow-row';
 import {
   AlertsSheet,

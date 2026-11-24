@@ -3,9 +3,9 @@ import { NativeTabs } from 'expo-router/native-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { ConcursoDetailProvider } from '@/components/concurso/concurso-sheet';
 import { PremiumSheetProvider } from '@/components/premium-sheet';
 import { ThemeProvider, useTheme } from '@/design-system';
+import { ConcursosProvider } from '@/lib/concursos/use-concursos';
 import { FollowingProvider, useFollowing } from '@/lib/following/store';
 
 function Tabs() {
@@ -56,13 +56,13 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider>
-        <FollowingProvider>
-          <PremiumSheetProvider>
-            <ConcursoDetailProvider>
+        <ConcursosProvider>
+          <FollowingProvider>
+            <PremiumSheetProvider>
               <Tabs />
-            </ConcursoDetailProvider>
-          </PremiumSheetProvider>
-        </FollowingProvider>
+            </PremiumSheetProvider>
+          </FollowingProvider>
+        </ConcursosProvider>
       </ThemeProvider>
     </GestureHandlerRootView>
   );

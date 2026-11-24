@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import type { Concurso } from './types';
 
@@ -11,13 +11,22 @@ type State =
   | { status: 'ready'; data: Concurso[] }
   | { status: 'error'; data: Concurso[]; error: string };
 
+type ConcursosContext = State & {
+  refreshing: boolean;
+  refresh: () => Promise<void>;
+  retry: () => Promise<void>;
+};
+
 async function fetchConcursos(): Promise<Concurso[]> {
   const response = await fetch(CONCURSOS_URL);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return (await response.json()) as Concurso[];
 }
 
-export function useConcursos() {
+const Context = createContext<ConcursosContext | null>(null);
+
+/** Loads the public feed once and shares it with every screen (list and detail). */
+export function ConcursosProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>({ status: 'loading', data: [] });
   const [refreshing, setRefreshing] = useState(false);
 
@@ -44,5 +53,11 @@ export function useConcursos() {
     }
   }, []);
 
-  return { ...state, refreshing, refresh, retry: refresh };
+  return <Context value={{ ...state, refreshing, refresh, retry: refresh }}>{children}</Context>;
+}
+
+export function useConcursos() {
+  const ctx = use(Context);
+  if (!ctx) throw new Error('useConcursos must be used inside <ConcursosProvider>.');
+  return ctx;
 }

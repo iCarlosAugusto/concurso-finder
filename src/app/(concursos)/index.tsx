@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 
 import { ConcursoCard } from '@/components/concurso/concurso-card';
-import { useOpenConcurso, useToggleFollow } from '@/components/concurso/concurso-sheet';
 import { FilterSheet, SortSheet } from '@/components/concurso/filter-sheet';
+import { useOpenConcurso, useToggleFollow } from '@/components/concurso/use-concurso-actions';
 import { usePremiumSheet } from '@/components/premium-sheet';
 import { Chip, ChipRow, EmptyState, SearchField, Text, useTheme } from '@/design-system';
 import {
@@ -91,7 +91,7 @@ export default function ConcursosScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: 'Concursos' }} />
+      <Stack.Screen options={{ title: '' }} />
       <FlatList
         data={items}
         keyExtractor={(item) => item.concurso.id}
