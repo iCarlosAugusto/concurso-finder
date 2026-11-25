@@ -1,0 +1,40 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="184" y="198" width="468" height="568" rx="82"/>
+    </clipPath>
+    <linearGradient id="paperGrad" x1="418" y1="198" x2="418" y2="766" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2EEFF"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="418" y1="198" x2="418" y2="316" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE7FF"/>
+      <stop offset="100%" stop-color="#DFD5FF"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="250" y1="658" x2="418" y2="658" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28BE71"/>
+      <stop offset="100%" stop-color="#1B834C"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="184" y="198" width="468" height="568" rx="82" fill="url(#paperGrad)"/>
+    <rect x="184" y="198" width="468" height="118" fill="url(#headerGrad)"/>
+    <rect x="184" y="314" width="468" height="4" fill="#CFC2F8"/>
+  </g>
+  <circle cx="314" cy="236" r="24" fill="#4A2FA0"/>
+  <circle cx="522" cy="236" r="24" fill="#4A2FA0"/>
+  <rect x="292" y="143" width="44" height="90" rx="22" fill="#FFFFFF"/>
+  <rect x="500" y="143" width="44" height="90" rx="22" fill="#FFFFFF"/>
+  <rect x="250" y="366" width="48" height="48" rx="11" fill="#5839C4"/>
+  <path d="M263 391L271 399L286 382" stroke="#FFFFFF" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="373" width="260" height="34" rx="17" fill="#4A2FA0"/>
+  <rect x="250" y="446.5" width="268" height="27" rx="13.5" fill="#BDB0EA"/>
+  <rect x="250" y="504.5" width="192" height="27" rx="13.5" fill="#CFC5F2"/>
+  <rect x="250" y="578" width="136" height="32" rx="16" fill="#D6F3E3"/>
+  <circle cx="270" cy="594" r="7" fill="#1F8A53"/>
+  <rect x="290" y="588.5" width="80" height="11" rx="5.5" fill="#17693F"/>
+  <rect x="249" y="643" width="218" height="30" rx="15" fill="#DDF3E6"/>
+  <rect x="249" y="643" width="168" height="30" rx="15" fill="url(#emeraldGrad)"/>
+  <circle cx="402" cy="658" r="25" fill="#FFFFFF"/>
+  <circle cx="402" cy="658" r="16.5" fill="#1F9D5C"/>
+</svg>

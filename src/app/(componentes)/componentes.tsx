@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { SplashPreviewCard } from '@/components/animated-splash';
 import { DeadlineTrack } from '@/components/concurso/deadline-track';
 import {
   BottomSheet,
@@ -255,6 +256,12 @@ export default function ComponentesScreen() {
               onAction={() => {}}
             />
           </Card>
+        </Section>
+
+        <Section
+          title="Tela de abertura"
+          note="Transição em tinta de carimbo com selo oficial e trilha da janela de inscrição.">
+          <SplashPreviewCard />
         </Section>
       </ScrollView>
 

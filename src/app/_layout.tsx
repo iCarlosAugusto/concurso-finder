@@ -1,10 +1,12 @@
 import { DarkTheme, DefaultTheme, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import '@/lib/new-concursos/task'; // defines the background task at startup (global scope)
 
+import { AnimatedSplashProvider, useSplashScreen } from '@/components/animated-splash';
 import { NotificationRouter } from '@/components/notification-router';
 import { PremiumSheetProvider } from '@/components/premium-sheet';
 import { ThemeProvider, useTheme } from '@/design-system';
@@ -12,10 +14,14 @@ import { ConcursosProvider } from '@/lib/concursos/use-concursos';
 import { FollowingProvider, useFollowing } from '@/lib/following/store';
 import { AlertProfileProvider } from '@/lib/new-concursos/alert-profile';
 
+// Keep the native splash visible until <AnimatedSplashProvider> renders its first frame.
+void SplashScreen.preventAutoHideAsync().catch(() => undefined);
+
 function Tabs() {
   const theme = useTheme();
   const { colors } = theme;
   const { follows } = useFollowing();
+  const { splashActive } = useSplashScreen();
   const base = theme.scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
@@ -31,7 +37,7 @@ function Tabs() {
           border: colors.separator,
         },
       }}>
-      <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style={splashActive || theme.scheme === 'dark' ? 'light' : 'dark'} />
       <NotificationRouter />
       <NativeTabs
         tintColor={colors.ink}
@@ -72,7 +78,9 @@ export default function RootLayout() {
           <FollowingProvider>
             <AlertProfileProvider>
               <PremiumSheetProvider>
-                <Tabs />
+                <AnimatedSplashProvider>
+                  <Tabs />
+                </AnimatedSplashProvider>
               </PremiumSheetProvider>
             </AlertProfileProvider>
           </FollowingProvider>
