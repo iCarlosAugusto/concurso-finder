@@ -1,6 +1,5 @@
 import * as Linking from 'expo-linking';
 import * as StoreReview from 'expo-store-review';
-import * as WebBrowser from 'expo-web-browser';
 import { Platform, Share } from 'react-native';
 
 import { APP_INFO, APP_VERSION } from './app-info';
@@ -11,7 +10,6 @@ const storePage = () =>
 /** Which "Sobre" rows have what they need to work. */
 export const accountLinks = {
   feedback: !!APP_INFO.supportEmail,
-  privacy: !!APP_INFO.privacyPolicyUrl,
   /** In-app review works without a store link on iOS and Android; web needs the store page. */
   rate: Platform.OS !== 'web' || !!storePage(),
 };
@@ -37,10 +35,6 @@ export async function sendFeedback() {
   await Linking.openURL(
     `mailto:${APP_INFO.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   );
-}
-
-export async function openPrivacyPolicy() {
-  if (APP_INFO.privacyPolicyUrl) await WebBrowser.openBrowserAsync(APP_INFO.privacyPolicyUrl);
 }
 
 /**

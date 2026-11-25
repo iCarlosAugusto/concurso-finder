@@ -45,6 +45,7 @@ export const icons = {
   invite: { ios: 'person.2', android: 'group' },
   feedback: { ios: 'bubble.left', android: 'chat_bubble' },
   privacy: { ios: 'hand.raised', android: 'back_hand' },
+  terms: { ios: 'doc.plaintext', android: 'gavel' },
   star: { ios: 'star', android: 'star' },
   outbound: { ios: 'arrow.up.right', android: 'arrow_outward' },
 } as const satisfies Record<string, { ios: SFSymbol; android: AndroidSymbol }>;

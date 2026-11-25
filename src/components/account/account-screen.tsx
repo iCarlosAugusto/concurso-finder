@@ -12,13 +12,7 @@ import {
   useTheme,
   type IconName,
 } from '@/design-system';
-import {
-  accountLinks,
-  openPrivacyPolicy,
-  rateApp,
-  sendFeedback,
-  shareApp,
-} from '@/lib/account';
+import { accountLinks, rateApp, sendFeedback, shareApp } from '@/lib/account';
 import { APP_VERSION } from '@/lib/app-info';
 import { useAlertProfile } from '@/lib/new-concursos/alert-profile';
 import { describeStates } from '@/lib/new-concursos/profile';
@@ -98,13 +92,6 @@ export function AccountScreen() {
               trailing: 'outbound',
               onPress: () => void sendFeedback(),
             }),
-            linkRow(accountLinks.privacy, {
-              title: 'Política de privacidade',
-              icon: 'privacy',
-              tint: '#8E8E93',
-              trailing: 'outbound',
-              onPress: () => void openPrivacyPolicy(),
-            }),
             linkRow(accountLinks.rate, {
               title: 'Avaliar o app',
               icon: 'star',
@@ -113,6 +100,23 @@ export function AccountScreen() {
               onPress: () => void rateApp(),
             }),
           ].filter(Boolean)}
+        </ListSection>
+
+        <ListSection header="Legal">
+          <ListItem
+            icon="privacy"
+            iconTint="#8E8E93"
+            title="Política de privacidade"
+            navigates
+            onPress={() => router.push('/privacidade')}
+          />
+          <ListItem
+            icon="terms"
+            iconTint="#8E8E93"
+            title="Termos de uso"
+            navigates
+            onPress={() => router.push('/termos')}
+          />
         </ListSection>
 
         <View style={{ paddingHorizontal: theme.gutter, gap: theme.space.lg }}>

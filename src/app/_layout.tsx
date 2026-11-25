@@ -55,10 +55,10 @@ function Tabs() {
           />
         </NativeTabs.Trigger>
         {/* Component catalog: development builds only. */}
-        <NativeTabs.Trigger name="(componentes)" hidden={!__DEV__}>
+        {/* <NativeTabs.Trigger name="(componentes)" hidden={!__DEV__}>
           <NativeTabs.Trigger.Label>Componentes</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf={{ default: 'square.grid.2x2', selected: 'square.grid.2x2.fill' }} md="apps" />
-        </NativeTabs.Trigger>
+        </NativeTabs.Trigger> */}
       </NativeTabs>
     </NavigationThemeProvider>
   );

@@ -12,7 +12,15 @@ export const APP_INFO = {
   url: null as string | null,
   /** Where "Enviar sugestão ou problema" writes to. */
   supportEmail: null as string | null,
-  privacyPolicyUrl: null as string | null,
+  /**
+   * Who publishes the app, as named in the privacy policy and terms of use
+   * (src/lib/legal/documents.ts). `updatedAt` is the publication date, e.g. "25 de novembro de 2026".
+   */
+  legal: {
+    owner: null as string | null,
+    document: null as string | null,
+    updatedAt: null as string | null,
+  },
   /** App Store / Play Store pages, used when the in-app review prompt is unavailable. */
   appStoreUrl: null as string | null,
   playStoreUrl: null as string | null,
