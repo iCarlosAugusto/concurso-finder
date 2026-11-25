@@ -26,10 +26,10 @@ const p = (text: string): LegalBlock => ({ kind: 'p', text });
 const list = (...items: string[]): LegalBlock => ({ kind: 'list', items });
 
 const placeholders = {
-  owner: () => APP_INFO.legal.owner ?? '[NOME COMPLETO OU RAZÃO SOCIAL]',
-  document: () => APP_INFO.legal.document ?? '[CPF OU CNPJ]',
-  email: () => APP_INFO.supportEmail ?? '[E-MAIL DE CONTATO]',
-  updatedAt: () => APP_INFO.legal.updatedAt ?? '[DATA DE PUBLICAÇÃO]',
+  owner: () => APP_INFO.legal.owner ?? 'Tukanos Apps',
+  document: () => APP_INFO.legal.document ?? '47.235.079/0001-01',
+  email: () => APP_INFO.supportEmail ?? 'rickfontes007@gmail.com',
+  updatedAt: () => APP_INFO.legal.updatedAt ?? '25 de novembro de 2026',
 };
 
 /** Replaces `{owner}`-style tokens with their current values. */

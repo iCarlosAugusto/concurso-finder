@@ -2,7 +2,7 @@
 
 Última atualização: [DATA DE PUBLICAÇÃO]
 
-Estes Termos de Uso regulam o uso do aplicativo Concursos Finder ("App"), disponibilizado por [NOME COMPLETO OU RAZÃO SOCIAL], [CPF OU CNPJ] ("nós"). Ao baixar ou usar o App, você ("usuário") concorda com estes Termos e com a nossa Política de Privacidade. Se não concordar, não utilize o App.
+Estes Termos de Uso regulam o uso do aplicativo Concursos Finder ("App"), disponibilizado por Tukanos Apps, 47.235.079/0001-01 ("nós"). Ao baixar ou usar o App, você ("usuário") concorda com estes Termos e com a nossa Política de Privacidade. Se não concordar, não utilize o App.
 
 ## 1. O que o App faz
 
@@ -65,4 +65,4 @@ Estes Termos são regidos pelas leis do Brasil. Fica eleito o foro do domicílio
 ## 12. Contato
 
 Dúvidas, sugestões ou problemas:
-[E-MAIL DE CONTATO]
+rickfontes007@gmail.com

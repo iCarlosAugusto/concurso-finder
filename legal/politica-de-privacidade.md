@@ -2,7 +2,7 @@
 
 Última atualização: [DATA DE PUBLICAÇÃO]
 
-Esta Política de Privacidade explica como o aplicativo Concursos Finder ("App") trata as informações de quem o utiliza ("você"). O App é disponibilizado por [NOME COMPLETO OU RAZÃO SOCIAL], [CPF OU CNPJ], doravante "nós".
+Esta Política de Privacidade explica como o aplicativo Concursos Finder ("App") trata as informações de quem o utiliza ("você"). O App é disponibilizado por Tukanos Apps, 47.235.079/0001-01, doravante "nós".
 
 Ao usar o App, você concorda com esta Política. Se não concordar, não utilize o App.
 
@@ -69,4 +69,4 @@ Podemos atualizar esta Política quando o App mudar, por exemplo, se passarmos a
 ## 10. Contato
 
 Dúvidas sobre esta Política ou sobre privacidade:
-[E-MAIL DE CONTATO]
+rickfontes007@gmail.com
