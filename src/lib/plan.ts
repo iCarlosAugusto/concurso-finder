@@ -3,8 +3,8 @@
  * always describe the same rules.
  */
 export const PLAN = {
-  /** Flip when purchases are wired up. */
-  isPremium: false,
+  /** Unlocked for all users until in-app subscriptions are wired up. */
+  isPremium: true as boolean,
   premiumName: 'Premium',
   /** How many concursos the free plan can follow. */
   freeFollowLimit: 5,
