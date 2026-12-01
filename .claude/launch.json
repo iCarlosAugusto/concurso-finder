@@ -15,9 +15,9 @@
     },
     {
       "name": "expo-native",
-      "runtimeExecutable": "npx",
+      "runtimeExecutable": "/Users/carlos/.nvm/versions/node/v22.23.2/bin/node",
       "runtimeArgs": [
-        "expo",
+        "node_modules/expo/bin/cli",
         "start",
         "--port",
         "8082"

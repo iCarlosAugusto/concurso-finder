@@ -16,6 +16,7 @@ import {
   toggleIn,
   type Filters,
 } from '@/lib/concursos/filters';
+import { GOVERNMENT_DISCLAIMER } from '@/lib/concursos/sources';
 import { useConcursos } from '@/lib/concursos/use-concursos';
 import { useFollowing } from '@/lib/following/store';
 import { PLAN } from '@/lib/plan';
@@ -98,6 +99,18 @@ export default function ConcursosScreen() {
         contentInsetAdjustmentBehavior="automatic"
         keyboardDismissMode="on-drag"
         ListHeaderComponent={header}
+        ListFooterComponent={
+          items.length > 0 ? (
+            <Text
+              variant="footnote"
+              color="textTertiary"
+              align="center"
+              style={{ paddingHorizontal: theme.gutter, paddingTop: theme.space.lg }}>
+              Fonte: diários oficiais e editais publicados pelos órgãos. Cada concurso tem o link da publicação
+              oficial. {GOVERNMENT_DISCLAIMER}
+            </Text>
+          ) : undefined
+        }
         contentContainerStyle={{ paddingBottom: theme.space.xxxl, gap: theme.space.md }}
         refreshControl={
           <RefreshControl

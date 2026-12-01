@@ -1,4 +1,5 @@
 import { Stack, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { usePremiumSheet } from '@/components/premium-sheet';
@@ -14,6 +15,7 @@ import {
 } from '@/design-system';
 import { accountLinks, rateApp, sendFeedback, shareApp } from '@/lib/account';
 import { APP_VERSION } from '@/lib/app-info';
+import { GOVERNMENT_DISCLAIMER, OFFICIAL_SOURCES } from '@/lib/concursos/sources';
 import { useAlertProfile } from '@/lib/new-concursos/alert-profile';
 import { describeStates } from '@/lib/new-concursos/profile';
 import { PLAN } from '@/lib/plan';
@@ -102,6 +104,21 @@ export function AccountScreen() {
           ].filter(Boolean)}
         </ListSection>
 
+        <ListSection header="Fontes oficiais" footer={GOVERNMENT_DISCLAIMER}>
+          {OFFICIAL_SOURCES.map((source) => (
+            <ListItem
+              key={source.url}
+              icon="document"
+              iconTint="#8E8E93"
+              title={source.name}
+              subtitle={source.description}
+              accessibilityHint="Abre a fonte oficial no navegador"
+              trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
+              onPress={() => void WebBrowser.openBrowserAsync(source.url)}
+            />
+          ))}
+        </ListSection>
+
         <ListSection header="Legal">
           <ListItem
             icon="privacy"
@@ -120,13 +137,6 @@ export function AccountScreen() {
         </ListSection>
 
         <View style={{ paddingHorizontal: theme.gutter, gap: theme.space.lg }}>
-          <Card style={[styles.row, styles.top, { backgroundColor: theme.colors.fill }]}>
-            <Icon name="info" size={20} color={theme.colors.textSecondary} />
-            <Text variant="footnote" color="textSecondary" style={styles.flex}>
-              Dados dos diários oficiais municipais (Querido Diário e diários dos municípios) e do Diário Oficial
-              da União. Este app não tem vínculo com órgãos públicos.
-            </Text>
-          </Card>
           <Text variant="footnote" color="textTertiary" align="center" tabular>
             Versão {APP_VERSION}
           </Text>
@@ -138,6 +148,4 @@ export function AccountScreen() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  top: { alignItems: 'flex-start', gap: 12 },
-  flex: { flex: 1 },
 });

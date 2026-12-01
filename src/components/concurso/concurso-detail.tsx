@@ -32,6 +32,7 @@ import {
   splitTitle,
 } from '@/lib/concursos/format';
 import { shareConcurso } from '@/lib/concursos/share';
+import { GOVERNMENT_DISCLAIMER, hostOf, officialSourceOf } from '@/lib/concursos/sources';
 import { getRegistrationWindow } from '@/lib/concursos/status';
 import type { Concurso } from '@/lib/concursos/types';
 import { formatWeekdayDate, toISODate } from '@/lib/following/model';
@@ -83,6 +84,7 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
   const areas = (concurso.areas ?? []).map((a) => areaLabel[a]).join(', ');
   const footnotePadding = isIOS ? theme.gutter + theme.space.lg : theme.gutter;
   const calendarEvents = calendarEventsFor(concurso, record);
+  const source = officialSourceOf(concurso);
 
   return (
     <>
@@ -234,13 +236,33 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
           {concurso.banca && <ListItem icon="document" iconTint="#8E8E93" title="Banca" value={concurso.banca} />}
         </ListSection>
 
-        <View style={{ paddingHorizontal: footnotePadding, gap: theme.space.xs }}>
+        <ListSection
+          header="Fonte oficial"
+          footer={`Publicado em ${formatLongDate(new Date(`${concurso.published}T12:00:00`))}. Informações extraídas automaticamente da publicação oficial. Confira sempre o edital.`}>
+          <ListItem
+            icon="document"
+            iconTint="#8E8E93"
+            title={source.name}
+            subtitle={source.host}
+            accessibilityHint="Abre a publicação oficial no navegador"
+            trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
+            onPress={() => void WebBrowser.openBrowserAsync(source.url)}
+          />
+          {source.url !== concurso.url && (
+            <ListItem
+              icon="external"
+              iconTint="#8E8E93"
+              title={linkKindLabel[concurso.linkKind]}
+              subtitle={hostOf(concurso.url)}
+              trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
+              onPress={() => void WebBrowser.openBrowserAsync(concurso.url)}
+            />
+          )}
+        </ListSection>
+
+        <View style={{ paddingHorizontal: footnotePadding }}>
           <Text variant="footnote" color="textSecondary">
-            Publicado em {formatLongDate(new Date(`${concurso.published}T12:00:00`))}
-            {concurso.gazetteName ? ` no ${concurso.gazetteName}` : ''}.
-          </Text>
-          <Text variant="footnote" color="textSecondary">
-            Informações extraídas automaticamente. Confira sempre o edital oficial.
+            {GOVERNMENT_DISCLAIMER}
           </Text>
         </View>
       </ScrollView>

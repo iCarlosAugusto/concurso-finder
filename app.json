@@ -9,6 +9,8 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.tukanos.concursosfinder",
+      "supportsTablet": true,
+      "requireFullScreen": true,
       "icon": "./assets/expo.icon",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
