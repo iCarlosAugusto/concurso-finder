@@ -1,5 +1,6 @@
 import { Stack, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
+import { useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import {
@@ -27,18 +28,23 @@ import {
   formatSalary,
   formatVacancies,
   kindLabel,
-  linkKindLabel,
   parseISODate,
   splitTitle,
 } from '@/lib/concursos/format';
 import { shareConcurso } from '@/lib/concursos/share';
-import { GOVERNMENT_DISCLAIMER, hostOf, officialSourceOf } from '@/lib/concursos/sources';
+import {
+  GOVERNMENT_DISCLAIMER,
+  actionLabelFor,
+  normalizeSourceUrl,
+  officialSourceOf,
+} from '@/lib/concursos/sources';
 import { getRegistrationWindow } from '@/lib/concursos/status';
 import type { Concurso } from '@/lib/concursos/types';
 import { formatWeekdayDate, toISODate } from '@/lib/following/model';
 import { useFollowing } from '@/lib/following/store';
 
 import { DeadlineTrack } from './deadline-track';
+import { SourcesSheet } from './sources-sheet';
 import { useConcurso, useToggleFollow } from './use-concurso-actions';
 
 /** Detail screen of one concurso, pushed on the stack of the current tab. */
@@ -75,6 +81,7 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
   const following = useFollowing();
   const toggleFollow = useToggleFollow();
   const record = following.get(concurso.id);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
 
   const window = getRegistrationWindow(concurso);
   const { organ, notice } = splitTitle(concurso.title);
@@ -82,9 +89,10 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
   const vacancies = formatVacancies(concurso.vacancies);
   const education = (concurso.education ?? []).map((e) => educationLabel[e]).join(', ');
   const areas = (concurso.areas ?? []).map((a) => areaLabel[a]).join(', ');
-  const footnotePadding = isIOS ? theme.gutter + theme.space.lg : theme.gutter;
   const calendarEvents = calendarEventsFor(concurso, record);
   const source = officialSourceOf(concurso);
+  const primaryUrl = normalizeSourceUrl(concurso.url);
+  const primaryActionLabel = actionLabelFor(concurso);
 
   return (
     <>
@@ -122,12 +130,12 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
 
           <View style={{ gap: theme.space.sm }}>
             <Button
-              title={linkKindLabel[concurso.linkKind]}
+              title={primaryActionLabel}
               icon="external"
               iconPosition="trailing"
               size="lg"
               block
-              onPress={() => void WebBrowser.openBrowserAsync(concurso.url)}
+              onPress={() => void WebBrowser.openBrowserAsync(primaryUrl)}
             />
             <Button
               title={record ? 'Acompanhando' : 'Acompanhar concurso'}
@@ -140,6 +148,53 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
             />
           </View>
         </View>
+
+        <ListSection
+          header="Fonte da publicação e links oficiais"
+          footer={`Publicado em ${formatLongDate(new Date(`${concurso.published}T12:00:00`))}. Informações extraídas automaticamente de publicação pública; confira sempre o edital original.\n\n${GOVERNMENT_DISCLAIMER}`}>
+          <ListItem
+            icon="document"
+            iconTint={source.isGovDomain ? '#007AFF' : '#8E8E93'}
+            title={source.name}
+            subtitle={source.url}
+            subtitleLines={2}
+            accessibilityHint="Abre a publicação original no navegador"
+            trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
+            onPress={() => void WebBrowser.openBrowserAsync(source.url)}
+          />
+          {source.url !== primaryUrl && (
+            <ListItem
+              icon="external"
+              iconTint="#8E8E93"
+              title={primaryActionLabel}
+              subtitle={primaryUrl}
+              subtitleLines={2}
+              accessibilityHint="Abre a página externa no navegador"
+              trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
+              onPress={() => void WebBrowser.openBrowserAsync(primaryUrl)}
+            />
+          )}
+          <ListItem
+            icon="info"
+            iconTint="#007AFF"
+            title="Fontes governamentais oficiais (.gov.br)"
+            subtitle="https://www.in.gov.br/leiturajornal • https://www.gov.br"
+            subtitleLines={2}
+            navigates
+            accessibilityHint="Mostra todas as fontes oficiais utilizadas pelo aplicativo"
+            onPress={() => setSourcesOpen(true)}
+          />
+        </ListSection>
+
+        <ListSection header="Sobre o concurso">
+          <ListItem icon="work" iconTint="#5856D6" title="Tipo" value={kindLabel[concurso.kind]} />
+          <ListItem icon="location" iconTint="#FF9500" title="Local" value={formatPlace(concurso)} />
+          {vacancies && <ListItem icon="vacancies" iconTint="#34C759" title="Vagas" value={vacancies} />}
+          {salary && <ListItem icon="salary" iconTint="#30B0C7" title="Remuneração" subtitle={salary} />}
+          {education && <ListItem icon="education" iconTint="#007AFF" title="Escolaridade" subtitle={education} />}
+          {areas && <ListItem icon="info" iconTint="#AF52DE" title="Áreas" subtitle={areas} />}
+          {concurso.banca && <ListItem icon="document" iconTint="#8E8E93" title="Banca" value={concurso.banca} />}
+        </ListSection>
 
         {record && (
           <ListSection
@@ -225,47 +280,9 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
             ))}
           </ListSection>
         )}
-
-        <ListSection header="Sobre o concurso">
-          <ListItem icon="work" iconTint="#5856D6" title="Tipo" value={kindLabel[concurso.kind]} />
-          <ListItem icon="location" iconTint="#FF9500" title="Local" value={formatPlace(concurso)} />
-          {vacancies && <ListItem icon="vacancies" iconTint="#34C759" title="Vagas" value={vacancies} />}
-          {salary && <ListItem icon="salary" iconTint="#30B0C7" title="Remuneração" subtitle={salary} />}
-          {education && <ListItem icon="education" iconTint="#007AFF" title="Escolaridade" subtitle={education} />}
-          {areas && <ListItem icon="info" iconTint="#AF52DE" title="Áreas" subtitle={areas} />}
-          {concurso.banca && <ListItem icon="document" iconTint="#8E8E93" title="Banca" value={concurso.banca} />}
-        </ListSection>
-
-        <ListSection
-          header="Fonte oficial"
-          footer={`Publicado em ${formatLongDate(new Date(`${concurso.published}T12:00:00`))}. Informações extraídas automaticamente da publicação oficial. Confira sempre o edital.`}>
-          <ListItem
-            icon="document"
-            iconTint="#8E8E93"
-            title={source.name}
-            subtitle={source.host}
-            accessibilityHint="Abre a publicação oficial no navegador"
-            trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
-            onPress={() => void WebBrowser.openBrowserAsync(source.url)}
-          />
-          {source.url !== concurso.url && (
-            <ListItem
-              icon="external"
-              iconTint="#8E8E93"
-              title={linkKindLabel[concurso.linkKind]}
-              subtitle={hostOf(concurso.url)}
-              trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
-              onPress={() => void WebBrowser.openBrowserAsync(concurso.url)}
-            />
-          )}
-        </ListSection>
-
-        <View style={{ paddingHorizontal: footnotePadding }}>
-          <Text variant="footnote" color="textSecondary">
-            {GOVERNMENT_DISCLAIMER}
-          </Text>
-        </View>
       </ScrollView>
+
+      <SourcesSheet visible={sourcesOpen} onClose={() => setSourcesOpen(false)} />
     </>
   );
 }

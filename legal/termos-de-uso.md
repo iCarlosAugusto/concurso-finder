@@ -1,6 +1,6 @@
 # Termos de Uso — Concursos Finder
 
-Última atualização: [DATA DE PUBLICAÇÃO]
+Última atualização: 2 de dezembro de 2026
 
 Estes Termos de Uso regulam o uso do aplicativo Concursos Finder ("App"), disponibilizado por Tukanos Apps, 47.235.079/0001-01 ("nós"). Ao baixar ou usar o App, você ("usuário") concorda com estes Termos e com a nossa Política de Privacidade. Se não concordar, não utilize o App.
 
@@ -14,13 +14,21 @@ O App reúne informações públicas sobre concursos públicos e processos selet
 - alertas de concursos novos nos estados escolhidos;
 - atalho para adicionar prazos ao calendário do aparelho.
 
-## 2. Origem e precisão das informações
+## 2. Origem das informações e ausência de vínculo governamental
 
-As informações dos concursos são extraídas automaticamente de fontes públicas, como diários oficiais e páginas de órgãos e bancas organizadoras. Elas podem conter erros, estar incompletas ou desatualizadas, ou mudar depois de publicadas, por exemplo, com retificações e prorrogações de edital.
+O App não representa nenhuma entidade governamental, não é um serviço oficial e não possui vínculo, afiliação ou autorização de governos, prefeituras, órgãos públicos ou bancas organizadoras. O App não realiza inscrições.
 
-O App é uma ferramenta de apoio e não substitui o edital. Antes de se inscrever, pagar taxas ou tomar qualquer decisão, confira sempre o edital oficial e os canais do órgão ou da banca responsável.
+As informações dos concursos são extraídas automaticamente de fontes oficiais e públicas, incluindo:
 
-O App não é um serviço oficial e não tem vínculo com governos, órgãos públicos ou bancas organizadoras. O App não realiza inscrições.
+- Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal
+- INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br
+- Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br
+- Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional
+- Diários Oficiais dos Municípios: https://www.diariomunicipal.com.br
+- Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br
+- Editais publicados nos portais oficiais dos órgãos públicos (domínios .gov.br, .edu.br, .jus.br, .leg.br) e das bancas organizadoras.
+
+As informações podem conter erros, estar incompletas ou desatualizadas, ou mudar depois de publicadas, por exemplo, com retificações e prorrogações de edital. O App é uma ferramenta de apoio e não substitui o edital. Antes de se inscrever, pagar taxas ou tomar qualquer decisão, confira sempre a publicação oficial vinculada em cada concurso.
 
 ## 3. Notificações e lembretes
 
@@ -44,7 +52,7 @@ O App pode oferecer, agora ou no futuro, um plano pago (Premium) com recursos ad
 
 ## 7. Links de terceiros
 
-O App pode abrir editais, sites de bancas e outras páginas de terceiros. Não controlamos esses sites e não somos responsáveis pelo seu conteúdo, disponibilidade ou práticas de privacidade.
+O App pode abrir editais, diários oficiais, sites de órgãos públicos e páginas de bancas no navegador. Não controlamos esses sites e não somos responsáveis pelo seu conteúdo, disponibilidade ou práticas de privacidade.
 
 ## 8. Disponibilidade e alterações do App
 

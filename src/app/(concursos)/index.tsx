@@ -1,12 +1,13 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { ConcursoCard } from '@/components/concurso/concurso-card';
 import { FilterSheet, SortSheet } from '@/components/concurso/filter-sheet';
+import { SourcesSheet } from '@/components/concurso/sources-sheet';
 import { useOpenConcurso, useToggleFollow } from '@/components/concurso/use-concurso-actions';
 import { usePremiumSheet } from '@/components/premium-sheet';
-import { Chip, ChipRow, EmptyState, SearchField, Text, useTheme } from '@/design-system';
+import { Chip, ChipRow, EmptyState, Icon, IconButton, SearchField, Text, Touchable, useTheme } from '@/design-system';
 import {
   CLOSING_WEEK_DAYS,
   DEFAULT_FILTERS,
@@ -16,12 +17,12 @@ import {
   toggleIn,
   type Filters,
 } from '@/lib/concursos/filters';
-import { GOVERNMENT_DISCLAIMER } from '@/lib/concursos/sources';
+import { GOVERNMENT_DISCLAIMER, GOVERNMENT_NOTICE_SHORT } from '@/lib/concursos/sources';
 import { useConcursos } from '@/lib/concursos/use-concursos';
 import { useFollowing } from '@/lib/following/store';
 import { PLAN } from '@/lib/plan';
 
-type Sheet = 'filters' | 'sort' | null;
+type Sheet = 'filters' | 'sort' | 'sources' | null;
 
 export default function ConcursosScreen() {
   const theme = useTheme();
@@ -78,6 +79,35 @@ export default function ConcursosScreen() {
         <Chip label="Acompanhando" selected={onlyFollowing} onPress={() => setOnlyFollowing(!onlyFollowing)} />
         <Chip label={sortLabel} icon="sort" menu onPress={() => setSheet('sort')} />
       </ChipRow>
+
+      <View style={{ paddingHorizontal: theme.gutter }}>
+        <Touchable
+          onPress={() => setSheet('sources')}
+          accessibilityRole="button"
+          accessibilityLabel="Aviso de independência e fontes oficiais"
+          accessibilityHint="Abre a lista de fontes governamentais oficiais (.gov.br)"
+          style={[
+            styles.noticeBanner,
+            {
+              backgroundColor: theme.colors.fill,
+              borderRadius: theme.radius.md,
+              paddingHorizontal: theme.space.md,
+              paddingVertical: theme.space.sm,
+              gap: theme.space.sm,
+            },
+          ]}>
+          <Icon name="info" size={16} color={theme.colors.ink} weight="semibold" />
+          <View style={styles.flex}>
+            <Text variant="footnote" color="textSecondary">
+              {GOVERNMENT_NOTICE_SHORT}{' '}
+              <Text variant="footnote" color="ink">
+                Ver fontes oficiais (.gov.br)
+              </Text>
+            </Text>
+          </View>
+        </Touchable>
+      </View>
+
       {status !== 'loading' && (
         <Text
           variant="footnote"
@@ -92,7 +122,19 @@ export default function ConcursosScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: '' }} />
+      <Stack.Screen
+        options={{
+          title: '',
+          headerRight: () => (
+            <IconButton
+              icon="info"
+              color={theme.colors.ink}
+              accessibilityLabel="Fontes oficiais e aviso legal"
+              onPress={() => setSheet('sources')}
+            />
+          ),
+        }}
+      />
       <FlatList
         data={items}
         keyExtractor={(item) => item.concurso.id}
@@ -101,14 +143,17 @@ export default function ConcursosScreen() {
         ListHeaderComponent={header}
         ListFooterComponent={
           items.length > 0 ? (
-            <Text
-              variant="footnote"
-              color="textTertiary"
-              align="center"
+            <Touchable
+              onPress={() => setSheet('sources')}
+              accessibilityRole="button"
               style={{ paddingHorizontal: theme.gutter, paddingTop: theme.space.lg }}>
-              Fonte: diários oficiais e editais publicados pelos órgãos. Cada concurso tem o link da publicação
-              oficial. {GOVERNMENT_DISCLAIMER}
-            </Text>
+              <Text variant="footnote" color="textTertiary" align="center">
+                {GOVERNMENT_DISCLAIMER}{' '}
+                <Text variant="footnote" color="ink">
+                  Consultar fontes oficiais (.gov.br)
+                </Text>
+              </Text>
+            </Touchable>
           ) : undefined
         }
         contentContainerStyle={{ paddingBottom: theme.space.xxxl, gap: theme.space.md }}
@@ -172,6 +217,13 @@ export default function ConcursosScreen() {
         value={filters.sort}
         onChange={(sort) => setFilters({ ...filters, sort })}
       />
+
+      <SourcesSheet visible={sheet === 'sources'} onClose={() => setSheet(null)} />
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  noticeBanner: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
+});

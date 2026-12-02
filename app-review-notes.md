@@ -6,7 +6,7 @@ Paste everything between the two lines below into App Store Connect → App Revi
 ---
 
 1. SCREEN RECORDING
-[LINK TO THE VIDEO — iCloud/Google Drive/YouTube unlisted, public access, no login]
+[LINK TO THE VIDEO — https://youtube.com/shorts/SPF5no3AsL4]
 Recorded on a physical [iPhone model], iOS [version]. It starts at launch and shows: browsing open exams, search and filters, exam details, following an exam, turning on reminders, adding to the calendar, the "Acompanhando" tab and the "Conta" tab (alerts, official sources, privacy policy, terms).
 - Account registration/login/deletion: the app has no accounts, registration or login, so there is no account deletion flow.
 - User-generated content: none.

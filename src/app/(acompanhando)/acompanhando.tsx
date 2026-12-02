@@ -2,6 +2,7 @@ import { Stack, router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { SourcesSheet } from '@/components/concurso/sources-sheet';
 import { useOpenConcurso } from '@/components/concurso/use-concurso-actions';
 import { FollowRow } from '@/components/following/follow-row';
 import {
@@ -11,7 +12,8 @@ import {
   RecentlyViewed,
 } from '@/components/following/following-cards';
 import { usePremiumSheet } from '@/components/premium-sheet';
-import { EmptyState, IconButton, ListSection, SegmentedControl, Text, useTheme } from '@/design-system';
+import { EmptyState, IconButton, ListSection, SegmentedControl, Text, Touchable, useTheme } from '@/design-system';
+import { GOVERNMENT_DISCLAIMER } from '@/lib/concursos/sources';
 import { groupFollows, type FollowItem } from '@/lib/following/model';
 import { useFollowing, useRecentlyViewed } from '@/lib/following/store';
 import { PLAN } from '@/lib/plan';
@@ -30,6 +32,7 @@ export default function AcompanhandoScreen() {
   const recent = useRecentlyViewed();
   const [tab, setTab] = useState<Tab>('active');
   const [alertsOpen, setAlertsOpen] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
 
   const today = new Date();
   const groups = groupFollows(following.follows, today);
@@ -137,6 +140,20 @@ export default function AcompanhandoScreen() {
         )}
 
         {recent.length > 0 && <RecentlyViewed items={recent} onOpen={openConcurso} />}
+
+        {(total > 0 || recent.length > 0) && (
+          <Touchable
+            onPress={() => setSourcesOpen(true)}
+            accessibilityRole="button"
+            style={{ paddingHorizontal: theme.gutter }}>
+            <Text variant="footnote" color="textTertiary" align="center">
+              {GOVERNMENT_DISCLAIMER}{' '}
+              <Text variant="footnote" color="ink">
+                Ver fontes oficiais (.gov.br)
+              </Text>
+            </Text>
+          </Touchable>
+        )}
       </ScrollView>
 
       <AlertsSheet
@@ -146,6 +163,8 @@ export default function AcompanhandoScreen() {
         onChange={following.setAlertPrefs}
         permission={following.permission}
       />
+
+      <SourcesSheet visible={sourcesOpen} onClose={() => setSourcesOpen(false)} />
     </>
   );
 }

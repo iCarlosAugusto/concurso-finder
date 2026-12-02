@@ -1,7 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { OfficialSourcesSections } from '@/components/concurso/sources-sheet';
 import { usePremiumSheet } from '@/components/premium-sheet';
 import {
   Button,
@@ -15,12 +15,11 @@ import {
 } from '@/design-system';
 import { accountLinks, rateApp, sendFeedback, shareApp } from '@/lib/account';
 import { APP_VERSION } from '@/lib/app-info';
-import { GOVERNMENT_DISCLAIMER, OFFICIAL_SOURCES } from '@/lib/concursos/sources';
 import { useAlertProfile } from '@/lib/new-concursos/alert-profile';
 import { describeStates } from '@/lib/new-concursos/profile';
 import { PLAN } from '@/lib/plan';
 
-/** The Conta tab: Premium, links about the app, data sources and version. */
+/** The Conta tab: Premium, official sources, preferences, legal and version. */
 export function AccountScreen() {
   const theme = useTheme();
   const isIOS = theme.platform === 'ios';
@@ -78,6 +77,8 @@ export function AccountScreen() {
           />
         </ListSection>
 
+        <OfficialSourcesSections />
+
         <ListSection header="Sobre">
           {[
             linkRow(true, {
@@ -102,21 +103,6 @@ export function AccountScreen() {
               onPress: () => void rateApp(),
             }),
           ].filter(Boolean)}
-        </ListSection>
-
-        <ListSection header="Fontes oficiais" footer={GOVERNMENT_DISCLAIMER}>
-          {OFFICIAL_SOURCES.map((source) => (
-            <ListItem
-              key={source.url}
-              icon="document"
-              iconTint="#8E8E93"
-              title={source.name}
-              subtitle={source.description}
-              accessibilityHint="Abre a fonte oficial no navegador"
-              trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
-              onPress={() => void WebBrowser.openBrowserAsync(source.url)}
-            />
-          ))}
         </ListSection>
 
         <ListSection header="Legal">

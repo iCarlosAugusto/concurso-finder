@@ -1,10 +1,34 @@
 import * as Linking from 'expo-linking';
 import { Stack } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { Fragment } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Card, Icon, Text, useTheme } from '@/design-system';
 import { APP_INFO } from '@/lib/app-info';
 import { fillLegalText, legalInfoComplete, type LegalBlock, type LegalDocument } from '@/lib/legal/documents';
+
+const URL_PATTERN = /(https:\/\/[^\s),;]+)/g;
+
+function renderWithLinks(raw: string) {
+  const resolved = fillLegalText(raw);
+  const parts = resolved.split(URL_PATTERN);
+  if (parts.length === 1) return resolved;
+  return parts.map((part, idx) =>
+    part.startsWith('https://') ? (
+      <Text
+        key={idx}
+        variant="body"
+        color="ink"
+        accessibilityRole="link"
+        onPress={() => void WebBrowser.openBrowserAsync(part)}>
+        {part}
+      </Text>
+    ) : (
+      <Fragment key={idx}>{part}</Fragment>
+    )
+  );
+}
 
 /**
  * Renders a legal document (privacy policy, terms of use). The same screen is the public web
@@ -18,7 +42,7 @@ export function LegalScreen({ document }: { document: LegalDocument }) {
   const block = (b: LegalBlock, key: number) =>
     b.kind === 'p' ? (
       <Text key={key} variant="body" selectable>
-        {fillLegalText(b.text)}
+        {renderWithLinks(b.text)}
       </Text>
     ) : (
       <View key={key} style={{ gap: theme.space.sm }}>
@@ -28,7 +52,7 @@ export function LegalScreen({ document }: { document: LegalDocument }) {
               •
             </Text>
             <Text variant="body" style={styles.flex} selectable>
-              {fillLegalText(item)}
+              {renderWithLinks(item)}
             </Text>
           </View>
         ))}

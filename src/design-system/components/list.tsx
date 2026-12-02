@@ -81,6 +81,7 @@ function rowsHaveIcons(rows: ReturnType<typeof Children.toArray>) {
 export type ListItemProps = {
   title: string;
   subtitle?: string;
+  subtitleLines?: number;
   /** Right-aligned value text ("MG", "3 selecionados"). */
   value?: string;
   icon?: IconName;
@@ -100,6 +101,7 @@ export type ListItemProps = {
 export function ListItem({
   title,
   subtitle,
+  subtitleLines = 2,
   value,
   icon,
   iconTint,
@@ -142,7 +144,7 @@ export function ListItem({
           {title}
         </Text>
         {subtitle && (
-          <Text variant="subheadline" color="textSecondary" numberOfLines={2}>
+          <Text variant="subheadline" color="textSecondary" numberOfLines={subtitleLines}>
             {subtitle}
           </Text>
         )}

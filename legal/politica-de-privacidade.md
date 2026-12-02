@@ -1,12 +1,14 @@
 # Política de Privacidade — Concursos Finder
 
-Última atualização: [DATA DE PUBLICAÇÃO]
+Última atualização: 2 de dezembro de 2026
 
 Esta Política de Privacidade explica como o aplicativo Concursos Finder ("App") trata as informações de quem o utiliza ("você"). O App é disponibilizado por Tukanos Apps, 47.235.079/0001-01, doravante "nós".
 
 Ao usar o App, você concorda com esta Política. Se não concordar, não utilize o App.
 
-## 1. Resumo
+## 1. Resumo e aviso de não afiliação governamental
+
+Aviso importante: o Concursos Finder é um aplicativo independente e não representa nenhuma entidade governamental. Não possuímos vínculo, afiliação ou autorização de governos, prefeituras, órgãos públicos ou bancas organizadoras, e não realizamos inscrições.
 
 - O App não exige cadastro, login, nome, e-mail ou telefone.
 - Não coletamos, vendemos nem compartilhamos dados pessoais.
@@ -25,11 +27,18 @@ Para funcionar, o App guarda localmente, no armazenamento interno do seu celular
 
 Essas informações não são enviadas para nós nem para terceiros. Você pode apagá-las a qualquer momento removendo os concursos acompanhados no App ou desinstalando o App.
 
-## 3. Conexão com a internet
+## 3. Conexão com a internet e fontes oficiais dos dados
 
 O App baixa periodicamente uma lista pública de concursos, hospedada em um serviço de terceiros (GitHub Pages). Essa consulta apenas recebe dados e não envia nenhuma informação sua. Como em qualquer acesso à internet, o servidor que hospeda a lista pode registrar dados técnicos da conexão, como endereço IP e data e hora do acesso, conforme a política de privacidade do próprio provedor. Não temos acesso a esses registros.
 
-Os dados dos concursos vêm de publicações oficiais, como diários oficiais, e de páginas públicas de órgãos e bancas organizadoras. São informações públicas, que não se referem a você.
+Os dados dos concursos vêm exclusivamente de publicações oficiais e repositórios públicos abertos, sem relação com dados pessoais de usuários, incluindo:
+
+- Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal
+- INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br
+- Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br
+- Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional
+- Diários Oficiais dos Municípios: https://www.diariomunicipal.com.br
+- Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br
 
 ## 4. Permissões do aparelho
 
@@ -48,7 +57,7 @@ Alguns recursos usam funções do próprio sistema operacional ou de outros apli
 - **Compartilhar:** abre a tela de compartilhamento do sistema. Você escolhe com quem e por qual app compartilha.
 - **Enviar sugestão ou problema:** abre o seu app de e-mail com uma mensagem pronta, que inclui a versão do App e do sistema operacional. Só recebemos o e-mail se você decidir enviá-lo, e usaremos o conteúdo apenas para responder e melhorar o App.
 - **Avaliar o app:** usa a janela de avaliação da App Store ou da Google Play.
-- **Abrir edital ou site da banca:** abre páginas de terceiros no navegador. Não somos responsáveis pelas práticas de privacidade desses sites.
+- **Abrir edital ou site da banca:** abre páginas externas no navegador. Não somos responsáveis pelas práticas de privacidade desses sites.
 
 ## 6. Crianças e adolescentes
 
