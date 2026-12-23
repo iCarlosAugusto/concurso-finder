@@ -3,6 +3,7 @@ import { Platform, Share } from 'react-native';
 import { APP_INFO } from '@/lib/app-info';
 
 import { parseMaxSalary } from './filters';
+import { normalizeSourceUrl, officialSourceOf } from './sources';
 import { getRegistrationWindow } from './status';
 import type { Concurso } from './types';
 
@@ -52,12 +53,15 @@ function deadlineLine(concurso: Concurso, today: Date): string {
 export function buildShareMessage(concurso: Concurso, today: Date = new Date()): string {
   const salary = compactSalary(concurso.salary);
   const facts = [salary, deadlineLine(concurso, today)].filter(Boolean).join(', ');
+  const link = normalizeSourceUrl(concurso.url);
+  const source = officialSourceOf(concurso);
   const appLine = `Vi no ${APP_INFO.name}, que ${APP_INFO.tagline}${APP_INFO.url ? `: ${APP_INFO.url}` : '.'}`;
 
   return [
     concurso.title.replace(' - ', ' – '),
     facts.charAt(0).toUpperCase() + facts.slice(1),
-    `${LINK_LABEL[concurso.linkKind]}: ${concurso.url}`,
+    `${LINK_LABEL[concurso.linkKind]}: ${link}`,
+    ...(source.url !== link ? [`Fonte: ${source.url}`] : []),
     '',
     appLine,
   ].join('\n');

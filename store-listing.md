@@ -6,28 +6,28 @@ Use this text on **Google Play** (Main store listing → Short description & Ful
 
 Concursos abertos de diários oficiais, prazos e alertas. App não governamental.
 
-## Full description (Google Play max 4,000 chars — ~2,350 chars)
+## Full description (Google Play max 4,000 chars — ~2,200 chars)
 
 ---
 ⚠️ AVISO DE ISENÇÃO DE VÍNCULO GOVERNAMENTAL:
 O Concursos Finder é um aplicativo independente e privado. Este app NÃO representa nenhuma entidade governamental e NÃO possui vínculo, afiliação, endosso ou autorização de governos, prefeituras, órgãos públicos ou bancas organizadoras. O aplicativo não realiza inscrições nem presta serviços públicos; toda inscrição deve ser feita exclusivamente nos canais oficiais indicados em cada edital.
 
-FONTES OFICIAIS DAS INFORMAÇÕES (.GOV.BR E DIÁRIOS PÚBLICOS):
-Todas as informações apresentadas no aplicativo são públicas e extraídas de portais governamentais oficiais e repositórios abertos de diários oficiais. Cada concurso exibido no app possui link direto para sua publicação original:
+FONTES OFICIAIS DAS INFORMAÇÕES GOVERNAMENTAIS:
+As informações do aplicativo são públicas e extraídas das fontes abaixo. Cada concurso exibido no app mostra o link da publicação ou página de onde foi extraído:
 • Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal
 • INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br
-• Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br
-• Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional
+• Consulta ao Diário Oficial da União: https://pesquisa.in.gov.br/imprensa/
+• Diário Oficial da Cidade de São Paulo: https://diariooficial.prefeitura.sp.gov.br
 • Diários Oficiais dos Municípios (Associações Municipais): https://www.diariomunicipal.com.br
 • Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br
-• Portais oficiais dos órgãos públicos (domínios .gov.br, .edu.br, .jus.br e .leg.br) vinculados diretamente na tela de cada concurso.
+• Bancas organizadoras (entidades não governamentais): https://www.cebraspe.org.br/concursos/inscricoes-abertas e https://www.ibgpconcursos.com.br
 
 As informações são extraídas automaticamente e podem sofrer retificações. Confira sempre o edital oficial antes de se inscrever.
 
 SOBRE O CONCURSOS FINDER:
 Encontre concursos públicos e processos seletivos com inscrições abertas e acompanhe cada prazo em um só lugar.
 
-• Contagem regressiva de inscrições: veja quantos dias faltam para cada seleção encerrar, vagas, remuneração, escolaridade, local e link direto para a publicação oficial.
+• Contagem regressiva de inscrições: veja quantos dias faltam para cada seleção encerrar, vagas, remuneração, escolaridade, local e link para a fonte.
 • Alertas de novos concursos: escolha os estados de seu interesse e receba notificações quando saírem novas seleções.
 • Lembretes de prazo e prova: acompanhe os concursos do seu interesse para receber avisos antes do fim das inscrições e antes da data da prova, ou adicione os prazos ao calendário do celular.
 • Busca e filtros rápidos: filtre por estado, remuneração mínima, escolaridade, tipo de seleção e esfera municipal, estadual ou federal.

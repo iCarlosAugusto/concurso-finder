@@ -178,7 +178,7 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
             icon="info"
             iconTint="#007AFF"
             title="Fontes governamentais oficiais (.gov.br)"
-            subtitle="https://www.in.gov.br/leiturajornal • https://www.gov.br"
+            subtitle="https://www.in.gov.br/leiturajornal • https://inlabs.in.gov.br"
             subtitleLines={2}
             navigates
             accessibilityHint="Mostra todas as fontes oficiais utilizadas pelo aplicativo"

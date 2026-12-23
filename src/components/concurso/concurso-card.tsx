@@ -8,6 +8,7 @@ import {
   kindLabel,
   splitTitle,
 } from '@/lib/concursos/format';
+import { officialSourceOf } from '@/lib/concursos/sources';
 import { getRegistrationWindow } from '@/lib/concursos/status';
 import type { Concurso } from '@/lib/concursos/types';
 
@@ -22,7 +23,7 @@ export type ConcursoCardProps = {
 };
 
 /**
- * One concurso in a list. Reading order: status, organ, notice, facts, registration window.
+ * One concurso in a list. Reading order: status, organ, notice, facts, registration window, source.
  * The follow button is the only secondary action on the card.
  */
 export function ConcursoCard({ concurso, following, onToggleFollow, onPress, today }: ConcursoCardProps) {
@@ -31,9 +32,10 @@ export function ConcursoCard({ concurso, following, onToggleFollow, onPress, tod
   const { organ, notice } = splitTitle(concurso.title);
   const salary = formatSalary(concurso.salary);
   const vacancies = formatVacancies(concurso.vacancies);
+  const source = officialSourceOf(concurso);
 
   return (
-    <Card onPress={onPress} accessibilityLabel={`${organ}. ${notice ?? ''}. ${window.label}`}>
+    <Card onPress={onPress} accessibilityLabel={`${organ}. ${notice ?? ''}. ${window.label}. Fonte: ${source.name}`}>
       <View style={styles.top}>
         <StatusBadge tone={window.tone} label={window.label} size="sm" />
         <IconButton
@@ -62,6 +64,10 @@ export function ConcursoCard({ concurso, following, onToggleFollow, onPress, tod
       </View>
 
       <DeadlineTrack window={window} />
+
+      <Text variant="caption" color="textSecondary" numberOfLines={1}>
+        Fonte: {source.host}
+      </Text>
     </Card>
   );
 }

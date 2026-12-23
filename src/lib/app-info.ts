@@ -19,7 +19,7 @@ export const APP_INFO = {
   legal: {
     owner: 'Tukanos Apps' as string | null,
     document: '47.235.079/0001-01' as string | null,
-    updatedAt: '2 de dezembro de 2026' as string | null,
+    updatedAt: '23 de dezembro de 2026' as string | null,
   },
   /** App Store / Play Store pages, used when the in-app review prompt is unavailable. */
   appStoreUrl: null as string | null,

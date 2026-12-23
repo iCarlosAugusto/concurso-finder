@@ -1,6 +1,6 @@
 # Termos de Uso — Concursos Finder
 
-Última atualização: 2 de dezembro de 2026
+Última atualização: 23 de dezembro de 2026
 
 Estes Termos de Uso regulam o uso do aplicativo Concursos Finder ("App"), disponibilizado por Tukanos Apps, 47.235.079/0001-01 ("nós"). Ao baixar ou usar o App, você ("usuário") concorda com estes Termos e com a nossa Política de Privacidade. Se não concordar, não utilize o App.
 
@@ -22,10 +22,11 @@ As informações dos concursos são extraídas automaticamente de fontes oficiai
 
 - Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal
 - INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br
-- Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br
-- Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional
+- Consulta ao Diário Oficial da União: https://pesquisa.in.gov.br/imprensa/
+- Diário Oficial da Cidade de São Paulo: https://diariooficial.prefeitura.sp.gov.br
 - Diários Oficiais dos Municípios: https://www.diariomunicipal.com.br
 - Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br
+- Bancas organizadoras (entidades não governamentais): Cebraspe, https://www.cebraspe.org.br/concursos/inscricoes-abertas, e IBGP, https://www.ibgpconcursos.com.br
 - Editais publicados nos portais oficiais dos órgãos públicos (domínios .gov.br, .edu.br, .jus.br, .leg.br) e das bancas organizadoras.
 
 As informações podem conter erros, estar incompletas ou desatualizadas, ou mudar depois de publicadas, por exemplo, com retificações e prorrogações de edital. O App é uma ferramenta de apoio e não substitui o edital. Antes de se inscrever, pagar taxas ou tomar qualquer decisão, confira sempre a publicação oficial vinculada em cada concurso.

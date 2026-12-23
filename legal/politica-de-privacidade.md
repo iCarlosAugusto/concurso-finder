@@ -1,6 +1,6 @@
 # Política de Privacidade — Concursos Finder
 
-Última atualização: 2 de dezembro de 2026
+Última atualização: 23 de dezembro de 2026
 
 Esta Política de Privacidade explica como o aplicativo Concursos Finder ("App") trata as informações de quem o utiliza ("você"). O App é disponibilizado por Tukanos Apps, 47.235.079/0001-01, doravante "nós".
 
@@ -31,14 +31,15 @@ Essas informações não são enviadas para nós nem para terceiros. Você pode 
 
 O App baixa periodicamente uma lista pública de concursos, hospedada em um serviço de terceiros (GitHub Pages). Essa consulta apenas recebe dados e não envia nenhuma informação sua. Como em qualquer acesso à internet, o servidor que hospeda a lista pode registrar dados técnicos da conexão, como endereço IP e data e hora do acesso, conforme a política de privacidade do próprio provedor. Não temos acesso a esses registros.
 
-Os dados dos concursos vêm exclusivamente de publicações oficiais e repositórios públicos abertos, sem relação com dados pessoais de usuários, incluindo:
+Os dados dos concursos vêm de publicações oficiais, repositórios públicos abertos e páginas de bancas organizadoras, sem relação com dados pessoais de usuários, incluindo:
 
 - Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal
 - INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br
-- Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br
-- Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional
+- Consulta ao Diário Oficial da União: https://pesquisa.in.gov.br/imprensa/
+- Diário Oficial da Cidade de São Paulo: https://diariooficial.prefeitura.sp.gov.br
 - Diários Oficiais dos Municípios: https://www.diariomunicipal.com.br
 - Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br
+- Bancas organizadoras (entidades não governamentais): Cebraspe, https://www.cebraspe.org.br/concursos/inscricoes-abertas, e IBGP, https://www.ibgpconcursos.com.br
 
 ## 4. Permissões do aparelho
 

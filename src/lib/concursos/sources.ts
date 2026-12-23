@@ -13,11 +13,12 @@ export type OfficialSource = {
   name: string;
   description: string;
   url: string;
-  kind: 'gov' | 'gazette';
+  kind: 'gov' | 'gazette' | 'banca';
 };
 
 /**
- * The public official portals and gazette repositories the feed is built from.
+ * The portals the feed is really built from (concursos-scarping/scripts). Only list a site here
+ * if a collector reads it: naming an unused portal as a source is itself a misleading claim.
  * Displayed with full clickable URLs in the Sources sheet and Conta tab.
  */
 export const OFFICIAL_SOURCES: OfficialSource[] = [
@@ -34,15 +35,15 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     kind: 'gov',
   },
   {
-    name: 'Portal do Servidor Público Federal — Gov.br',
-    description: 'Informações oficiais sobre seleções e carreiras federais',
-    url: 'https://www.gov.br/servidor/pt-br',
+    name: 'Consulta ao Diário Oficial da União',
+    description: 'Páginas do DOU para onde apontam os concursos federais do app',
+    url: 'https://pesquisa.in.gov.br/imprensa/',
     kind: 'gov',
   },
   {
-    name: 'Concurso Público Nacional Unificado — Gov.br',
-    description: 'Ministério da Gestão e da Inovação em Serviços Públicos',
-    url: 'https://www.gov.br/gestao/pt-br/concursonacional',
+    name: 'Diário Oficial da Cidade de São Paulo',
+    description: 'Publicações oficiais da Prefeitura de São Paulo',
+    url: 'https://diariooficial.prefeitura.sp.gov.br',
     kind: 'gov',
   },
   {
@@ -57,10 +58,23 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     url: 'https://queridodiario.org.br',
     kind: 'gazette',
   },
+  {
+    name: 'Cebraspe',
+    description: 'Banca organizadora (entidade não governamental)',
+    url: 'https://www.cebraspe.org.br/concursos/inscricoes-abertas',
+    kind: 'banca',
+  },
+  {
+    name: 'IBGP Concursos',
+    description: 'Banca organizadora (entidade não governamental)',
+    url: 'https://www.ibgpconcursos.com.br',
+    kind: 'banca',
+  },
 ];
 
 export const GOV_SOURCES = OFFICIAL_SOURCES.filter((s) => s.kind === 'gov');
 export const GAZETTE_SOURCES = OFFICIAL_SOURCES.filter((s) => s.kind === 'gazette');
+export const BANCA_SOURCES = OFFICIAL_SOURCES.filter((s) => s.kind === 'banca');
 
 const sourceName: Record<Concurso['source'], string> = {
   dou: 'Diário Oficial da União (Imprensa Nacional)',

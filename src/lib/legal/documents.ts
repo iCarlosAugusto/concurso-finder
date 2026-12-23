@@ -29,7 +29,7 @@ const placeholders = {
   owner: () => APP_INFO.legal.owner ?? 'Tukanos Apps',
   document: () => APP_INFO.legal.document ?? '47.235.079/0001-01',
   email: () => APP_INFO.supportEmail ?? 'rickfontes007@gmail.com',
-  updatedAt: () => APP_INFO.legal.updatedAt ?? '2 de dezembro de 2026',
+  updatedAt: () => APP_INFO.legal.updatedAt ?? '23 de dezembro de 2026',
 };
 
 /** Replaces `{owner}`-style tokens with their current values. */
@@ -93,15 +93,16 @@ export const privacyPolicy: LegalDocument = {
           'O App baixa periodicamente uma lista pública de concursos, hospedada em um serviço de terceiros (GitHub Pages). Essa consulta apenas recebe dados e não envia nenhuma informação sua. Como em qualquer acesso à internet, o servidor que hospeda a lista pode registrar dados técnicos da conexão, como endereço IP e data e hora do acesso, conforme a política de privacidade do próprio provedor. Não temos acesso a esses registros.'
         ),
         p(
-          'Os dados dos concursos vêm exclusivamente de publicações oficiais e repositórios públicos abertos, sem relação com dados pessoais de usuários, incluindo:'
+          'Os dados dos concursos vêm de publicações oficiais, repositórios públicos abertos e páginas de bancas organizadoras, sem relação com dados pessoais de usuários, incluindo:'
         ),
         list(
           'Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal',
           'INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br',
-          'Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br',
-          'Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional',
+          'Consulta ao Diário Oficial da União: https://pesquisa.in.gov.br/imprensa/',
+          'Diário Oficial da Cidade de São Paulo: https://diariooficial.prefeitura.sp.gov.br',
           'Diários Oficiais dos Municípios: https://www.diariomunicipal.com.br',
-          'Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br'
+          'Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br',
+          'Bancas organizadoras (entidades não governamentais): Cebraspe, https://www.cebraspe.org.br/concursos/inscricoes-abertas, e IBGP, https://www.ibgpconcursos.com.br'
         ),
       ],
     },
@@ -205,10 +206,11 @@ export const termsOfUse: LegalDocument = {
         list(
           'Diário Oficial da União — Imprensa Nacional: https://www.in.gov.br/leiturajornal',
           'INLABS — Dados Abertos da Imprensa Nacional: https://inlabs.in.gov.br',
-          'Portal do Servidor Público Federal (Gov.br): https://www.gov.br/servidor/pt-br',
-          'Concurso Público Nacional Unificado (Gov.br): https://www.gov.br/gestao/pt-br/concursonacional',
+          'Consulta ao Diário Oficial da União: https://pesquisa.in.gov.br/imprensa/',
+          'Diário Oficial da Cidade de São Paulo: https://diariooficial.prefeitura.sp.gov.br',
           'Diários Oficiais dos Municípios: https://www.diariomunicipal.com.br',
           'Querido Diário (Open Knowledge Brasil): https://queridodiario.org.br',
+          'Bancas organizadoras (entidades não governamentais): Cebraspe, https://www.cebraspe.org.br/concursos/inscricoes-abertas, e IBGP, https://www.ibgpconcursos.com.br',
           'Editais publicados nos portais oficiais dos órgãos públicos (domínios .gov.br, .edu.br, .jus.br, .leg.br) e das bancas organizadoras.'
         ),
         p(

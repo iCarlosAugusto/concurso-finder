@@ -2,11 +2,17 @@ import * as WebBrowser from 'expo-web-browser';
 import { StyleSheet, View } from 'react-native';
 
 import { BottomSheet, Button, Card, Icon, ListItem, ListSection, Text, useTheme } from '@/design-system';
-import { GAZETTE_SOURCES, GOV_SOURCES, GOVERNMENT_DISCLAIMER, type OfficialSource } from '@/lib/concursos/sources';
+import {
+  BANCA_SOURCES,
+  GAZETTE_SOURCES,
+  GOV_SOURCES,
+  GOVERNMENT_DISCLAIMER,
+  type OfficialSource,
+} from '@/lib/concursos/sources';
 
 /**
- * Reusable grouped list of all official government (.gov.br) portals and public municipal
- * gazette repositories, displaying full clickable URLs and the non-affiliation disclaimer.
+ * Reusable grouped list of the government (.gov.br) portals, public municipal gazette
+ * repositories and exam boards the data comes from, displaying full clickable URLs and the non-affiliation disclaimer.
  */
 export function OfficialSourcesSections() {
   const theme = useTheme();
@@ -20,7 +26,7 @@ export function OfficialSourcesSections() {
       title={source.name}
       subtitle={`${source.url}\n${source.description}`}
       subtitleLines={3}
-      accessibilityHint="Abre a fonte oficial no navegador"
+      accessibilityHint="Abre a fonte no navegador"
       trailing={<Icon name="outbound" size={isIOS ? 17 : 20} color={theme.colors.textTertiary} weight="semibold" />}
       onPress={() => void WebBrowser.openBrowserAsync(source.url)}
     />
@@ -30,12 +36,16 @@ export function OfficialSourcesSections() {
     <>
       <ListSection
         header="Fontes governamentais oficiais (.gov.br)"
-        footer="Toque em qualquer fonte para abrir o portal oficial no navegador. Cada concurso do app também traz o link direto para sua publicação original.">
+        footer="Toque em qualquer fonte para abri-la no navegador. Cada concurso do app também mostra o link da publicação ou página de onde foi extraído.">
         {GOV_SOURCES.map(renderSource)}
       </ListSection>
 
-      <ListSection header="Repositórios públicos de diários municipais" footer={GOVERNMENT_DISCLAIMER}>
+      <ListSection header="Repositórios públicos de diários municipais">
         {GAZETTE_SOURCES.map(renderSource)}
+      </ListSection>
+
+      <ListSection header="Bancas organizadoras" footer={GOVERNMENT_DISCLAIMER}>
+        {BANCA_SOURCES.map(renderSource)}
       </ListSection>
     </>
   );
