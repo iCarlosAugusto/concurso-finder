@@ -238,8 +238,12 @@ function ConcursoDetail({ concurso }: { concurso: Concurso }) {
           header="Avisos"
           footer={
             record?.registered
-              ? 'Você recebe um aviso 7 dias e 1 dia antes da prova.'
-              : 'Você recebe um aviso quando as inscrições abrirem, 3 dias antes de encerrarem e no último dia.'
+              ? record.examDate
+                ? 'Você recebe um aviso 7 dias e 1 dia antes da prova, às 9h.'
+                : 'Informe a data da prova para receber um aviso 7 dias e 1 dia antes.'
+              : !window.starts && !window.ends
+                ? 'A publicação não trouxe as datas de inscrição, então não há como avisar sobre o prazo. Confira no edital.'
+                : 'Você recebe um aviso quando as inscrições abrirem, 3 dias antes de encerrarem e no último dia.'
           }>
           <ListItem
             icon="bell"

@@ -1,8 +1,9 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import { requestPermission } from '@/lib/following/reminders';
 
-import { seedSeen } from './check';
+import { checkOnForeground, restartSeen } from './check';
 import { DEFAULT_PROFILE, loadProfile, saveProfile, type AlertProfile } from './profile';
 import { registerBackgroundCheck, unregisterBackgroundCheck } from './task';
 
@@ -33,6 +34,17 @@ export function AlertProfileProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Background runs are up to the OS, so opening the app also checks for what came out.
+  useEffect(() => {
+    if (!ready) return;
+    const check = () => void checkOnForeground().catch(() => undefined);
+    check();
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') check();
+    });
+    return () => subscription.remove();
+  }, [ready]);
+
   const update = (next: AlertProfile) => {
     const turningOn = next.enabled && !profile.enabled;
     setProfile(next);
@@ -40,7 +52,7 @@ export function AlertProfileProvider({ children }: { children: ReactNode }) {
       await saveProfile(next);
       if (turningOn) {
         // From now on: what is already published is not news.
-        await seedSeen().catch(() => undefined);
+        await restartSeen().catch(() => undefined);
         await requestPermission();
         await registerBackgroundCheck();
       } else if (!next.enabled) {

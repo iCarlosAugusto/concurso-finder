@@ -97,7 +97,7 @@ export function AlertsScreen() {
 
         <ListSection
           header="Novos concursos"
-          footer="O app confere a lista algumas vezes por dia e avisa quando sai um concurso com inscrições abertas ou ainda por abrir.">
+          footer="O app confere a lista quando você o abre e em segundo plano, nos horários que o sistema permite, e avisa quando sai um concurso com inscrições abertas ou ainda por abrir. Não encerre o app na lista de recentes, para ele continuar conferindo.">
           <ListItem
             icon="bellActive"
             iconTint="#FF3B30"

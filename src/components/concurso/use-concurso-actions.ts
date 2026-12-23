@@ -25,12 +25,12 @@ export function useOpenConcurso() {
  * and recently viewed concursos, so detail still opens after it leaves the feed.
  */
 export function useConcurso(id: string | undefined) {
-  const { data, status } = useConcursos();
+  const { data, status, refreshing } = useConcursos();
   const { get, viewed } = useFollowing();
   if (!id) return { concurso: undefined, loading: false };
   const concurso =
     data.find((c) => c.id === id) ?? get(id)?.concurso ?? viewed.find((v) => v.concurso.id === id)?.concurso;
-  return { concurso, loading: !concurso && status === 'loading' };
+  return { concurso, loading: !concurso && (status === 'loading' || refreshing) };
 }
 
 /** Follows a concurso, or explains the free plan limit. Returns whether it is followed. */

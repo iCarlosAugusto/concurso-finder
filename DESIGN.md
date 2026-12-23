@@ -188,7 +188,7 @@ A segunda aba reúne os concursos que o usuário acompanha. A regra fica em `src
 - **Inscrição**: no detalhe, "Já me inscrevi" e "Data da prova". Depois de marcar a inscrição, a data que importa passa a ser a da prova.
 - **Plano grátis**: até 5 concursos (`PLAN.freeFollowLimit`). A barra fica âmbar no limite, e acompanhar mais um abre a explicação do Premium.
 - **Vistos recentemente**: carrossel dos concursos abertos; no plano grátis guarda 7 dias.
-- **Lembretes**: notificações locais agendadas às 9h (`src/lib/following/reminders.ts`). A permissão é pedida ao acompanhar o primeiro concurso ou ligar um sino. Se negada, o sheet Avisos leva aos ajustes do aparelho. Não há lembretes no web.
+- **Lembretes**: notificações locais agendadas às 9h (`src/lib/following/reminders.ts`). A permissão é pedida ao acompanhar o primeiro concurso ou ligar um sino. Se negada, o sheet Avisos leva aos ajustes do aparelho. Não há lembretes no web. Os lembretes são refeitos a cada mudança e a cada volta ao app, um por vez, com identificador fixo e no máximo 60 (o iOS guarda 64). Sem data de inscrição na publicação, não há lembrete.
 
 ### 7.3 Conta
 
@@ -205,6 +205,7 @@ Terceira aba (`src/app/(conta)/conta.tsx`, tela em `src/components/account/accou
 - `src/lib/new-concursos/task.ts` define a tarefa com `expo-task-manager` no escopo global (importada no `app/_layout.tsx`) e a registra com `expo-background-task` a cada 6 horas, no mínimo. O feed muda uma vez por dia; no iOS quem decide o horário real é o sistema.
 - `check.ts` baixa o feed, compara com os ids já vistos (AsyncStorage), filtra pelo perfil (`profile.ts`, também no AsyncStorage, porque em segundo plano não há React) e mostra **uma** notificação local por verificação: "Novo concurso em GO" ou "3 concursos novos (GO)".
 - Ao ligar o alerta, o feed atual é marcado como visto, para só avisar o que for publicado depois.
+- A mesma verificação roda ao abrir o app, no máximo uma vez por hora: no iOS o sistema decide quando a tarefa em segundo plano roda, e ela para se o usuário encerrar o app.
 - Tocar na notificação abre o concurso (ou a lista, quando são vários) pelo `NotificationRouter`. Os lembretes de prazo também abrem o concurso.
 - Em desenvolvimento, a tela Alertas tem "Simular concurso novo", "Verificar agora" e "Rodar a tarefa em segundo plano" para testar.
 - Limites: intervalo mínimo de 15 minutos; o iOS não roda tarefas no simulador nem depois de o usuário fechar o app à força; no Android alguns fabricantes matam tarefas em segundo plano. O push do Firebase (seção do scraper) pode usar a mesma `checkNewConcursos()`.

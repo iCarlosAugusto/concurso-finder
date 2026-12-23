@@ -11,6 +11,8 @@ export const remindersSupported = Platform.OS === 'ios' || Platform.OS === 'andr
 
 const CHANNEL_ID = 'prazos';
 const REMINDER_HOUR = 9;
+/** iOS keeps at most 64 pending local notifications per app and drops the rest. */
+const MAX_SCHEDULED = 60;
 
 if (remindersSupported) {
   Notifications.setNotificationHandler({
@@ -50,7 +52,9 @@ export async function requestPermission(): Promise<PermissionState> {
   return status === 'granted' ? 'granted' : 'denied';
 }
 
-type Reminder = { date: Date; title: string; body: string; concursoId: string };
+type ReminderKind = 'opening' | 'threeDaysLeft' | 'lastDay' | 'examWeek' | 'examEve';
+
+type Reminder = { kind: ReminderKind; date: Date; title: string; body: string; concursoId: string };
 
 function at(dateISO: string | null, offsetDays = 0) {
   const d = parseISODate(dateISO);
@@ -69,40 +73,70 @@ export function remindersFor(record: FollowRecord, prefs: AlertPrefs): Reminder[
     if (prefs.exam && record.examDate) {
       const week = at(record.examDate, -7);
       const eve = at(record.examDate, -1);
-      list.push(week && { date: week, title: 'Prova em 7 dias', body: organ, concursoId: c.id });
-      list.push(eve && { date: eve, title: 'Sua prova é amanhã', body: organ, concursoId: c.id });
+      list.push(week && { kind: 'examWeek', date: week, title: 'Prova em 7 dias', body: organ, concursoId: c.id });
+      list.push(eve && { kind: 'examEve', date: eve, title: 'Sua prova é amanhã', body: organ, concursoId: c.id });
     }
   } else {
     const opens = at(c.registrationStarts);
     const threeLeft = at(c.registrationEnds, -3);
     const lastDay = at(c.registrationEnds);
     if (prefs.opening && opens)
-      list.push({ date: opens, title: 'Inscrições abertas', body: organ, concursoId: c.id });
-    if (prefs.threeDaysLeft && threeLeft)
-      list.push({ date: threeLeft, title: 'Faltam 3 dias para se inscrever', body: organ, concursoId: c.id });
+      list.push({ kind: 'opening', date: opens, title: 'Inscrições abertas', body: organ, concursoId: c.id });
+    // In a window shorter than 3 days this would fire before registration even opens.
+    if (prefs.threeDaysLeft && threeLeft && !(opens && threeLeft < opens))
+      list.push({
+        kind: 'threeDaysLeft',
+        date: threeLeft,
+        title: 'Faltam 3 dias para se inscrever',
+        body: organ,
+        concursoId: c.id,
+      });
     if (prefs.lastDay && lastDay)
-      list.push({ date: lastDay, title: 'Último dia de inscrição', body: organ, concursoId: c.id });
+      list.push({ kind: 'lastDay', date: lastDay, title: 'Último dia de inscrição', body: organ, concursoId: c.id });
   }
 
   const now = Date.now();
   return list.filter((r): r is Reminder => !!r && r.date.getTime() > now);
 }
 
+/** What should be pending now: alerts on, soonest first, within the iOS limit. */
+export function pendingReminders(records: FollowRecord[], prefs: AlertPrefs): Reminder[] {
+  return records
+    .filter((r) => r.alert)
+    .flatMap((r) => remindersFor(r, prefs))
+    .sort((a, b) => a.date.getTime() - b.date.getTime())
+    .slice(0, MAX_SCHEDULED);
+}
+
+let syncQueue: Promise<void> = Promise.resolve();
+let latestSync = 0;
+
 /**
  * Replaces every scheduled reminder with the ones the current state asks for.
  * The app owns all of its local notifications, so a full reset keeps them exact.
+ * Runs one at a time: overlapping resets would schedule the same reminder twice or bring
+ * back one that was just turned off. Only the newest state is applied.
  */
-export async function syncReminders(records: FollowRecord[], prefs: AlertPrefs) {
-  if (!remindersSupported) return;
+export function syncReminders(records: FollowRecord[], prefs: AlertPrefs): Promise<void> {
+  if (!remindersSupported) return Promise.resolve();
+  const id = ++latestSync;
+  syncQueue = syncQueue
+    .then(() => (id === latestSync ? applyReminders(records, prefs) : undefined))
+    .catch((e) => console.warn('Could not sync reminders', e));
+  return syncQueue;
+}
+
+async function applyReminders(records: FollowRecord[], prefs: AlertPrefs) {
   if ((await getPermission()) !== 'granted') return;
   await ensureChannel();
 
   await Notifications.cancelAllScheduledNotificationsAsync();
-  const reminders = records.filter((r) => r.alert).flatMap((r) => remindersFor(r, prefs));
-
-  await Promise.all(
-    reminders.map((r) =>
+  // Settled one by one, so a single failure does not take the other reminders with it.
+  await Promise.allSettled(
+    pendingReminders(records, prefs).map((r) =>
       Notifications.scheduleNotificationAsync({
+        // A fixed identifier: scheduling the same reminder again replaces it.
+        identifier: `prazo:${r.concursoId}:${r.kind}`,
         // `concursoId` lets a tap open the concurso (see NotificationRouter).
         content: { title: r.title, body: r.body, data: { concursoId: r.concursoId } },
         trigger: {

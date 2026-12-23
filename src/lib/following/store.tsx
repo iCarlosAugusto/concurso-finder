@@ -1,7 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import type { Concurso } from '@/lib/concursos/types';
+import { useConcursos } from '@/lib/concursos/use-concursos';
 import { PLAN } from '@/lib/plan';
 
 import {
@@ -22,6 +24,21 @@ type PersistedState = {
 };
 
 const EMPTY: PersistedState = { follows: {}, viewed: [], alertPrefs: DEFAULT_ALERT_PREFS };
+
+/** Updates the followed snapshots with the feed, so a changed deadline moves its reminders too. */
+function withFeedData(state: PersistedState, feed: Concurso[]): PersistedState {
+  const byId = new Map(feed.map((c) => [c.id, c]));
+  let changed = false;
+  const follows = Object.fromEntries(
+    Object.entries(state.follows).map(([id, record]) => {
+      const current = byId.get(id);
+      if (!current || JSON.stringify(current) === JSON.stringify(record.concurso)) return [id, record];
+      changed = true;
+      return [id, { ...record, concurso: current }];
+    })
+  );
+  return changed ? { ...state, follows } : state;
+}
 
 export type FollowResult = 'followed' | 'limit';
 
@@ -54,6 +71,15 @@ export function FollowingProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PersistedState>(EMPTY);
   const [ready, setReady] = useState(false);
   const [permission, setPermission] = useState<PermissionState>('undetermined');
+  const [activations, setActivations] = useState(0);
+  const { data: feed } = useConcursos();
+  const [appliedFeed, setAppliedFeed] = useState<Concurso[] | null>(null);
+
+  // Adjusted while rendering, as React recommends for state that follows another value.
+  if (ready && feed !== appliedFeed) {
+    setAppliedFeed(feed);
+    setState(withFeedData(state, feed));
+  }
 
   // Load once from the device.
   useEffect(() => {
@@ -74,12 +100,26 @@ export function FollowingProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Save and reschedule after every change.
+  // The permission can change in the system settings while the app is in the background.
   useEffect(() => {
-    if (!ready) return;
-    void AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    void syncReminders(Object.values(state.follows), state.alertPrefs);
-  }, [state, ready, permission]);
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next !== 'active') return;
+      void getPermission().then(setPermission);
+      setActivations((n) => n + 1);
+    });
+    return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
+    if (ready) void AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [state, ready]);
+
+  // Reschedule when something that affects reminders changes, and on every return to the app,
+  // to fill the slots freed by reminders that already fired (see MAX_SCHEDULED).
+  const { follows: followsById, alertPrefs } = state;
+  useEffect(() => {
+    if (ready) void syncReminders(Object.values(followsById), alertPrefs);
+  }, [followsById, alertPrefs, ready, permission, activations]);
 
   const update = (fn: (s: PersistedState) => PersistedState) => setState(fn);
   const patch = (id: string, change: Partial<FollowRecord>) =>
